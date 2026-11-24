@@ -33,6 +33,17 @@ bool Board::canPlaceShip(Coordinate start, int length, Direction direction) cons
     if (!fitsOnBoard(start, length, direction)) {
         return false;
     }
+    for (int row = 0; row < BOARD_SIZE; ++row) {
+        for (int col = 0; col < BOARD_SIZE; ++col) {
+            const CellState state = grid_[row][col];
+
+            if (state == CellState::Miss ||
+                state == CellState::Hit ||
+                state == CellState::Sunk) {
+                return false;
+                }
+        }
+    }
     for (int i = 0; i < length; ++i) {
         const Coordinate deck = deckAt(start, i, direction);
         for (int dr = -1; dr <= 1; ++dr) {

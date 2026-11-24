@@ -1,0 +1,110 @@
+[
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/main.cpp.o -c /Users/dima/CLionProjects/SeaBattle/main.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/main.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/main.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/GameTypes.cpp.o -c /Users/dima/CLionProjects/SeaBattle/GameTypes.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/GameTypes.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/GameTypes.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/Ship.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Ship.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Ship.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/Ship.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/Board.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Board.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Board.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/Board.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/FleetPlacement.cpp.o -c /Users/dima/CLionProjects/SeaBattle/FleetPlacement.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/FleetPlacement.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/FleetPlacement.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/Player.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Player.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Player.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/Player.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/HumanPlayer.cpp.o -c /Users/dima/CLionProjects/SeaBattle/HumanPlayer.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/HumanPlayer.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/HumanPlayer.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/Game.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Game.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Game.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/Game.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++   -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattle.dir/ComputerPlayer.cpp.o -c /Users/dima/CLionProjects/SeaBattle/ComputerPlayer.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/ComputerPlayer.cpp",
+  "output": "CMakeFiles/SeaBattle.dir/ComputerPlayer.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/tests/audit_tests.cpp.o -c /Users/dima/CLionProjects/SeaBattle/tests/audit_tests.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/tests/audit_tests.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/tests/audit_tests.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/GameTypes.cpp.o -c /Users/dima/CLionProjects/SeaBattle/GameTypes.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/GameTypes.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/GameTypes.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/Ship.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Ship.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Ship.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/Ship.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/Board.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Board.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Board.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/Board.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/FleetPlacement.cpp.o -c /Users/dima/CLionProjects/SeaBattle/FleetPlacement.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/FleetPlacement.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/FleetPlacement.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/Player.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Player.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Player.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/Player.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/HumanPlayer.cpp.o -c /Users/dima/CLionProjects/SeaBattle/HumanPlayer.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/HumanPlayer.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/HumanPlayer.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/Game.cpp.o -c /Users/dima/CLionProjects/SeaBattle/Game.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/Game.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/Game.cpp.o"
+},
+{
+  "directory": "/Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers",
+  "command": "/Library/Developer/CommandLineTools/usr/bin/c++  -I/Users/dima/CLionProjects/SeaBattle -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g -std=gnu++2c -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -o CMakeFiles/SeaBattleAuditTests.dir/ComputerPlayer.cpp.o -c /Users/dima/CLionProjects/SeaBattle/ComputerPlayer.cpp",
+  "file": "/Users/dima/CLionProjects/SeaBattle/ComputerPlayer.cpp",
+  "output": "CMakeFiles/SeaBattleAuditTests.dir/ComputerPlayer.cpp.o"
+}
+]

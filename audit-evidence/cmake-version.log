@@ -1,0 +1,5 @@
+$ /Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake --version
+cmake version 3.31.6 (CMake; JetBrains IDE bundle; build 31)
+debugging support enabled
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).

@@ -1,0 +1,16 @@
+$ /Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake -S . -B build-audit-strict -DCMAKE_CXX_STANDARD_REQUIRED=ON
+-- Configuring done (0.1s)
+CMake Error in CMakeLists.txt:
+  Target "SeaBattle" requires the language dialect "CXX26" (with compiler
+  extensions).  But the current compiler "AppleClang" does not support this,
+  or CMake does not know the flags to enable it.
+
+
+CMake Error in CMakeLists.txt:
+  Target "SeaBattleAuditTests" requires the language dialect "CXX26" (with
+  compiler extensions).  But the current compiler "AppleClang" does not
+  support this, or CMake does not know the flags to enable it.
+
+
+-- Generating done (0.1s)
+CMake Generate step failed.  Build files cannot be regenerated correctly.

@@ -1,0 +1,4 @@
+$ /Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake -S . -B build-audit -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/dima/CLionProjects/SeaBattle/build-audit

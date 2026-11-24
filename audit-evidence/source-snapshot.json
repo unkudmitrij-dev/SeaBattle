@@ -1,0 +1,24 @@
+{
+  "revision": "45ac43d5c4d048f71850efb17837d98655c6a8d2",
+  "status": " M CMakeLists.txt\nAM ComputerPlayer.cpp\nAM ComputerPlayer.h\n M FleetPlacement.cpp\n M FleetPlacement.h\nAM Game.cpp\nAM Game.h\nAM HumanPlayer.cpp\nAM HumanPlayer.h\nAM Player.cpp\nAM Player.h\n M main.cpp\n?? build-audit-strict/\n?? build-audit/\n",
+  "sha256": {
+    "Board.cpp": "48c3698e60d6f763448bf178c71ed857edd7e144b66fe9e688d820bd6df3eb4a",
+    "Board.h": "2360f084a9370b5ae110823f88f4164eee3e5f11482a4386c0c659278f004262",
+    "CMakeLists.txt": "0b93206d1d5a5c77cb8a6261c31f5e7b381215e7c32a6b1059c1fba03ddd3f07",
+    "ComputerPlayer.cpp": "729c3af4a602411ce035175de6eb40e57868f073701e3653619a6ed981f3099a",
+    "ComputerPlayer.h": "7a1ed6803463d6113714e1a95a9f158145a49a04a0e0fc817bc8ade4cb2c9560",
+    "FleetPlacement.cpp": "fe88d80dbcce157a45f1309311202292bcb10859d16fe518e878481eb6e91661",
+    "FleetPlacement.h": "24d258f40601828084af1be4968766aae89cfd368c4bf6f2473321643aa2213e",
+    "Game.cpp": "0cfd93e7dfca8b19c1efcece48957829b1d98d8f668426cc3f0b7c91e4572c75",
+    "Game.h": "48426faa3ff4cf1f35d0d6ea0817027d0937c4aea2f3993c145828218223b629",
+    "GameTypes.cpp": "4e203d9d79c2f1de05b280ddec049518c192112b4ce5f6a5acbbac4ed9e44905",
+    "GameTypes.h": "a3f8decaeff957913365600ba8351c9bfb320acb77635c74ed22854f8a992819",
+    "HumanPlayer.cpp": "eaff7d471ad57f864fe0d58059892c5ecd922580213ff6fc34e7d7e88458dd9c",
+    "HumanPlayer.h": "eb1f44ddff14523ffa68b79e26dca29ddf086aa3925595e76535e0e51e90de6d",
+    "Player.cpp": "67bde0ddba435159caaf5ee84480d54ff51cf8ac4ada16278fc59cd7e2fac5b9",
+    "Player.h": "b65a00d0f9fbe962b4f123a2b5258da4ea40ca11581d36f26987433345545098",
+    "Ship.cpp": "35e8357f6f53b672e2b2212386c8689b0394b5069ade35fe7dec36949a5f166f",
+    "Ship.h": "810bd9544740634e443b60116c72f8d62ea35d83e4a05dbabfae8e69b6e867b7",
+    "main.cpp": "77d61146a53d26f9e081f4d348fcaabbca34c681cd901f1e616805fe4896bff1"
+  }
+}

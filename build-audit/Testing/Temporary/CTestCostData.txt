@@ -1,0 +1,24 @@
+audit.coordinates 3 0.0956032
+audit.bounds 3 0.00192121
+audit.ship 3 0.00168119
+audit.placement 3 0.000711542
+audit.composition 3 0.000733153
+audit.shots 3 0.000690472
+audit.invalid_shots 3 0.000613931
+audit.victory 3 0.000818306
+audit.copy_player 3 0.000759792
+audit.human_input 3 0.00061932
+audit.human_eof 3 0.000585347
+audit.random_fleet 3 0.0214811
+audit.game_script 3 0.000567389
+audit.game_sunk_turn 3 0.000570153
+audit.game_second_wins 3 0.000511583
+audit.game_choose_error 3 0.000513139
+audit.bot_unique 3 0.000608417
+audit.bot_sunk 3 0.0473165
+audit.bot_knowledge 3 0.000839139
+audit.integration 3 0.0191284
+audit.placement_after_shots 1 0.002177
+audit.manual_placement 0 0
+audit.generation_exhaustion 0 0
+---

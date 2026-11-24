@@ -1,0 +1,38 @@
+--- a/Board.cpp
++++ b/Board.cpp
+@@ -32,6 +32,15 @@
+ bool Board::canPlaceShip(Coordinate start, int length, Direction direction) const {
+     if (!fitsOnBoard(start, length, direction)) {
+         return false;
++    }
++    // Расстановка разрешена только до первого выстрела.
++    for (const auto& row : grid_) {
++        for (CellState state : row) {
++            if (state == CellState::Miss || state == CellState::Hit ||
++                state == CellState::Sunk) {
++                return false;
++            }
++        }
+     }
+     for (int i = 0; i < length; ++i) {
+         const Coordinate deck = deckAt(start, i, direction);
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,6 +2,7 @@
+ project(SeaBattle)
+ 
+ set(CMAKE_CXX_STANDARD 26)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ 
+ add_executable(SeaBattle main.cpp
+         GameTypes.h
+--- a/FleetPlacement.cpp
++++ b/FleetPlacement.cpp
+@@ -1,5 +1,7 @@
+ #include "FleetPlacement.h"
+ #include <vector>
++#include <cstdlib>
++#include <stdexcept>
+ 
+ bool FleetPlacement::hasStandartComposition(const std::vector<ShipPlacement>& fleet) {
+     int oneDeckCount = 0;

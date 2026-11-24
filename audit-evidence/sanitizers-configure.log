@@ -1,0 +1,4 @@
+$ /Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake -S . -B build-audit-sanitizers -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_CXX_STANDARD_REQUIRED=ON -DCMAKE_USER_MAKE_RULES_OVERRIDE=tests/cxx26-appleclang.cmake '-DCMAKE_CXX_FLAGS=-Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all' -DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/dima/CLionProjects/SeaBattle/build-audit-sanitizers

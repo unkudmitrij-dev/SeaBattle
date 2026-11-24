@@ -1,0 +1,41 @@
+[
+  {
+    "name": "proposal-configure",
+    "command": [
+      "/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake",
+      "-S",
+      "/var/folders/zj/bp30pv7j72351tp42w0lbbmw0000gn/T/seabattle-audit-proposal-kfforuz9",
+      "-B",
+      "/var/folders/zj/bp30pv7j72351tp42w0lbbmw0000gn/T/seabattle-audit-proposal-kfforuz9/build",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_USER_MAKE_RULES_OVERRIDE=tests/cxx26-appleclang.cmake",
+      "-DCMAKE_CXX_FLAGS=-Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all",
+      "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "proposal-build",
+    "command": [
+      "/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake",
+      "--build",
+      "/var/folders/zj/bp30pv7j72351tp42w0lbbmw0000gn/T/seabattle-audit-proposal-kfforuz9/build",
+      "-j",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "proposal-ctest",
+    "command": [
+      "/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/ctest",
+      "--test-dir",
+      "/var/folders/zj/bp30pv7j72351tp42w0lbbmw0000gn/T/seabattle-audit-proposal-kfforuz9/build",
+      "-V",
+      "--output-junit",
+      "/Users/dima/CLionProjects/SeaBattle/audit-evidence/proposal-ctest.xml"
+    ],
+    "returncode": 0
+  }
+]
