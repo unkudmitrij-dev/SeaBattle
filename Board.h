@@ -12,6 +12,8 @@ public:
     bool placeShip(Coordinate start, int length, Direction direction);
     ShotResult recieveShot(Coordinate target);
     bool allShipsSunk() const;
+    // Представление читает флот, но не меняет его в обход Board.
+    const std::vector<Ship>& ships() const;
 private:
     CellState grid_[BOARD_SIZE][BOARD_SIZE]{};
     std::vector<Ship> ships_;

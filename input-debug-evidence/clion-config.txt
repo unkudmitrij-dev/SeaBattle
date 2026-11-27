@@ -1,0 +1,16 @@
+<component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+    </configurations>
+  </component>
+  
+selected=Приложение CMake.SeaBattleVisual
+<configuration name="SeaBattleVisual" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SeaBattle" TARGET_NAME="SeaBattleVisual" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SeaBattle" RUN_TARGET_NAME="SeaBattleVisual">
+      <envs>
+        <env name="SEABATTLE_INPUT_TRACE" value="1" />
+      </envs>
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    

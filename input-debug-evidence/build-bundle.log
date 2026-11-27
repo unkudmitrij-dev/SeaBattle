@@ -1,0 +1,100 @@
+[0/1] Re-running CMake...
+-- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE) 
+-- Configuring done (0.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/dima/CLionProjects/SeaBattle/cmake-build-debug
+[1/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Version.cpp.o
+[2/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/MemoryInputStream.cpp.o
+[3/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/FileInputStream.cpp.o
+[4/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Utils.cpp.o
+[5/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Err.cpp.o
+[6/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Sleep.cpp.o
+[7/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Clock.cpp.o
+[8/96] Building C object _deps/freetype-build/CMakeFiles/freetype.dir/src/smooth/smooth.c.o
+[9/96] Building C object _deps/freetype-build/CMakeFiles/freetype.dir/src/pfr/pfr.c.o
+[10/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/TimeoutWithPredicate.cpp.o
+[11/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/GlResource.cpp.o
+[12/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Unix/SleepImpl.cpp.o
+[13/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Clipboard.cpp.o
+[14/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Context.cpp.o
+[15/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Cursor.cpp.o
+[16/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Mouse.cpp.o
+[17/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Touch.cpp.o
+[18/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Sensor.cpp.o
+[19/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/GlContext.cpp.o
+[20/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Joystick.cpp.o
+[21/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Keyboard.cpp.o
+[22/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/JoystickManager.cpp.o
+[23/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/SensorManager.cpp.o
+[24/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Vulkan.cpp.o
+[25/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/VideoMode.cpp.o
+[26/96] Building C object _deps/freetype-build/CMakeFiles/freetype.dir/Unity/unity_0_c.c.o
+[27/96] Building CXX object _deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/String.cpp.o
+[28/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Window.cpp.o
+[29/96] Linking CXX static library _deps/sfml-build/lib/libsfml-system-s-d.a
+[30/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/WindowBase.cpp.o
+[31/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/WindowImpl.cpp.o
+[32/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/CursorImpl.mm.o
+[33/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SensorImpl.cpp.o
+[34/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/cg_sf_conversion.mm.o
+[35/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/ClipboardImpl.mm.o
+[36/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/HIDJoystickManager.cpp.o
+[37/96] Building OBJC object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFApplication.m.o
+[38/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/NSImage+raw.mm.o
+[39/96] Building OBJC object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFApplicationDelegate.m.o
+[40/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/InputImpl.mm.o
+[41/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/HIDInputManager.mm.o
+[42/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/JoystickImpl.cpp.o
+[43/96] Building OBJC object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFSilentResponder.m.o
+[44/96] Building OBJC object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFWindow.m.o
+[45/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFContext.mm.o
+[46/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFKeyboardModifiersHelper.mm.o
+[47/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFOpenGLView.mm.o
+[48/96] Linking C static library _deps/sfml-build/lib/libfreetyped.a
+[49/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFOpenGLView+keyboard.mm.o
+[50/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFOpenGLView+mouse.mm.o
+[51/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/BlendMode.cpp.o
+[52/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/AutoreleasePoolWrapper.mm.o
+[53/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Glsl.cpp.o
+[54/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFWindowController.mm.o
+[55/96] Building CXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/VideoModeImpl.cpp.o
+[56/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/SFViewController.mm.o
+[57/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/RenderStates.cpp.o
+[58/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/GLCheck.cpp.o
+[59/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Font.cpp.o
+[60/96] Building OBJCXX object _deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/macOS/WindowImplCocoa.mm.o
+[61/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/RenderTexture.cpp.o
+[62/96] Linking CXX static library _deps/sfml-build/lib/libsfml-window-s-d.a
+[63/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/GLExtensions.cpp.o
+[64/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/StencilMode.cpp.o
+[65/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/TextureSaver.cpp.o
+[66/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Transform.cpp.o
+[67/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Image.cpp.o
+[68/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/RenderTarget.cpp.o
+[69/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Transformable.cpp.o
+[70/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/View.cpp.o
+[71/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/RenderWindow.cpp.o
+[72/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/CircleShape.cpp.o
+[73/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/RectangleShape.cpp.o
+[74/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Shader.cpp.o
+[75/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/ConvexShape.cpp.o
+[76/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Shape.cpp.o
+[77/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Sprite.cpp.o
+[78/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Texture.cpp.o
+[79/96] Building C object _deps/sheenbidi-build/CMakeFiles/SheenBidi.dir/Source/SheenBidi.c.o
+[80/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/RenderTextureImplDefault.cpp.o
+[81/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/VertexArray.cpp.o
+[82/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/VertexBuffer.cpp.o
+[83/96] Building CXX object CMakeFiles/SeaBattleVisual.dir/FleetVisuals.cpp.o
+[84/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/RenderTextureImplFBO.cpp.o
+[85/96] Building CXX object CMakeFiles/SeaBattleVisual.dir/Board.cpp.o
+[86/96] Building CXX object CMakeFiles/SeaBattleVisual.dir/Ship.cpp.o
+[87/96] Building CXX object CMakeFiles/SeaBattleVisual.dir/GameTypes.cpp.o
+[88/96] Building CXX object _deps/sfml-build/src/SFML/Graphics/CMakeFiles/sfml-graphics.dir/Text.cpp.o
+[89/96] Building CXX object CMakeFiles/SeaBattleVisual.dir/FleetPlacement.cpp.o
+[90/96] Building CXX object CMakeFiles/SeaBattleVisual.dir/visual_main.cpp.o
+[91/96] Building CXX object CMakeFiles/SeaBattleVisual.dir/BoardView.cpp.o
+[92/96] Building CXX object _deps/harfbuzz-build/CMakeFiles/harfbuzz.dir/src/harfbuzz.cc.o
+[93/96] Linking C static library _deps/sfml-build/lib/libharfbuzzd.a
+[94/96] Linking CXX static library _deps/sfml-build/lib/libsfml-graphics-s-d.a
+[95/96] Linking CXX executable SeaBattleVisual.app/Contents/MacOS/SeaBattleVisual

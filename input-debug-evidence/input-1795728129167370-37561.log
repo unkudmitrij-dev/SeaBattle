@@ -1,0 +1,452 @@
+START run=1795728129167370-37561 pid=37561 us=200 frame=0 event=0 build="Nov 25 2026 12:59:06" selected=(-1,-1) focus=0 cwd="/Users/dima/CLionProjects/SeaBattle"
+DRAW run=1795728129167370-37561 pid=37561 us=39891 frame=1 event=0 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=78559 frame=2 event=1 type=FocusGained hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=78624 frame=2 event=2 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=78727 frame=2 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=93727 frame=3 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=110664 frame=4 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=128304 frame=5 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=151971 frame=6 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=163698 frame=7 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=180749 frame=8 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=198445 frame=9 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=216176 frame=10 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=233793 frame=11 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=251548 frame=12 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=269217 frame=13 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=286136 frame=14 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=314954 frame=15 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=322648 frame=16 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=338708 frame=17 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=356336 frame=18 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=374001 frame=19 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=391691 frame=20 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=409557 frame=21 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=427220 frame=22 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=444999 frame=23 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=462779 frame=24 event=2 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=480315 frame=25 event=2 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=498197 frame=26 event=3 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=498256 frame=26 event=4 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=498325 frame=26 event=4 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=515770 frame=27 event=5 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=515799 frame=27 event=6 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=515853 frame=27 event=6 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=533443 frame=28 event=7 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=533469 frame=28 event=8 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=533516 frame=28 event=8 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=551101 frame=29 event=9 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=551126 frame=29 event=10 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=551178 frame=29 event=10 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=569327 frame=30 event=11 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=569373 frame=30 event=12 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=569446 frame=30 event=12 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=586499 frame=31 event=13 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=586575 frame=31 event=14 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=586635 frame=31 event=14 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=604295 frame=32 event=15 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=604362 frame=32 event=16 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=604480 frame=32 event=16 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=622085 frame=33 event=17 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=622179 frame=33 event=18 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=622297 frame=33 event=18 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=639751 frame=34 event=19 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=639829 frame=34 event=20 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=639907 frame=34 event=20 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=657571 frame=35 event=21 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=657654 frame=35 event=22 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=657764 frame=35 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=675017 frame=36 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=691720 frame=37 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=709446 frame=38 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=727146 frame=39 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=744667 frame=40 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=762451 frame=41 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=780152 frame=42 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=797857 frame=43 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=815573 frame=44 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=833257 frame=45 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=850925 frame=46 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=868656 frame=47 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=886263 frame=48 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=903952 frame=49 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=921656 frame=50 event=22 selected=(-1,-1)
+DRAW run=1795728129167370-37561 pid=37561 us=940267 frame=51 event=22 selected=(-1,-1)
+EVENT run=1795728129167370-37561 pid=37561 us=957976 frame=52 event=23 type=MouseButtonPressed hasFocusNow=1 queueFocus=1 button=0 pixel=(750,284) world=(750,284) cell=(0,6)
+TRANSITION run=1795728129167370-37561 pid=37561 us=958099 frame=52 event=23 source=visual_main:left-press before=(-1,-1) after=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=958117 frame=52 event=24 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=958233 frame=52 event=24 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=974662 frame=53 event=24 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=992204 frame=54 event=24 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1010026 frame=55 event=24 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1027696 frame=56 event=24 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1045593 frame=57 event=24 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=1063176 frame=58 event=25 type=MouseButtonReleased hasFocusNow=1 queueFocus=1 button=0 pixel=(750,284) world=(750,284) cell=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1063395 frame=58 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1080535 frame=59 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1098193 frame=60 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1115910 frame=61 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1133665 frame=62 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1151359 frame=63 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1168350 frame=64 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1186063 frame=65 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1202923 frame=66 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1220429 frame=67 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1238031 frame=68 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1255461 frame=69 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1273290 frame=70 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1290952 frame=71 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1308677 frame=72 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1326333 frame=73 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1344094 frame=74 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1361808 frame=75 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1379523 frame=76 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1397238 frame=77 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1414919 frame=78 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1432362 frame=79 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1450053 frame=80 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1467339 frame=81 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1484499 frame=82 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1502105 frame=83 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1519555 frame=84 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1537279 frame=85 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1554953 frame=86 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1572624 frame=87 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1590270 frame=88 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1608001 frame=89 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1625720 frame=90 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1643319 frame=91 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1660819 frame=92 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1678505 frame=93 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1696255 frame=94 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1713949 frame=95 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1731619 frame=96 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1749351 frame=97 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1766893 frame=98 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1784659 frame=99 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1801512 frame=100 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1819026 frame=101 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1836210 frame=102 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1853709 frame=103 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1870724 frame=104 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1887436 frame=105 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1905131 frame=106 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1922823 frame=107 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1940525 frame=108 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1958250 frame=109 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1975964 frame=110 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=1993686 frame=111 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2010858 frame=112 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2028521 frame=113 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2046211 frame=114 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2063743 frame=115 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2081404 frame=116 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2099122 frame=117 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2116871 frame=118 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2134534 frame=119 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2152151 frame=120 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2169555 frame=121 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2187239 frame=122 event=25 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2204989 frame=123 event=25 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2222574 frame=124 event=26 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2222705 frame=124 event=27 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2222871 frame=124 event=27 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2240268 frame=125 event=28 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2240363 frame=125 event=29 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2240477 frame=125 event=29 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2258010 frame=126 event=30 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2258103 frame=126 event=31 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2258231 frame=126 event=31 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2275659 frame=127 event=32 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2275748 frame=127 event=33 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2275883 frame=127 event=33 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2293338 frame=128 event=34 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2293437 frame=128 event=35 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2293557 frame=128 event=35 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2311031 frame=129 event=36 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2311124 frame=129 event=37 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2311246 frame=129 event=37 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2328719 frame=130 event=38 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2328811 frame=130 event=39 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2328934 frame=130 event=39 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2345554 frame=131 event=40 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2345653 frame=131 event=41 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2345798 frame=131 event=41 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2363170 frame=132 event=42 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2363251 frame=132 event=43 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2363377 frame=132 event=43 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2380885 frame=133 event=44 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2380979 frame=133 event=45 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2381119 frame=133 event=45 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2398318 frame=134 event=46 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2398410 frame=134 event=47 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2398421 frame=134 event=48 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2398430 frame=134 event=49 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2398553 frame=134 event=49 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2415886 frame=135 event=50 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2415966 frame=135 event=51 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2416078 frame=135 event=51 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2433572 frame=136 event=52 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2433652 frame=136 event=53 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2433787 frame=136 event=53 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2451269 frame=137 event=54 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2451350 frame=137 event=55 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2451471 frame=137 event=55 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2468991 frame=138 event=56 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2469085 frame=138 event=57 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2469209 frame=138 event=57 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2486605 frame=139 event=58 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2486697 frame=139 event=59 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2486804 frame=139 event=59 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2503309 frame=140 event=60 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2503402 frame=140 event=61 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2503518 frame=140 event=61 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2520987 frame=141 event=62 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2521074 frame=141 event=63 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2521186 frame=141 event=63 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2538715 frame=142 event=64 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=2538804 frame=142 event=65 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=2538914 frame=142 event=65 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2556151 frame=143 event=65 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2573482 frame=144 event=65 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2591119 frame=145 event=65 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2608812 frame=146 event=65 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2626533 frame=147 event=65 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2644171 frame=148 event=65 selected=(0,6)
+DRAW run=1795728129167370-37561 pid=37561 us=2661950 frame=149 event=65 selected=(0,6)
+EVENT run=1795728129167370-37561 pid=37561 us=2680484 frame=150 event=66 type=MouseButtonPressed hasFocusNow=1 queueFocus=1 button=0 pixel=(743,334) world=(743,334) cell=(1,7)
+TRANSITION run=1795728129167370-37561 pid=37561 us=2680629 frame=150 event=66 source=visual_main:left-press before=(0,6) after=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2680789 frame=150 event=66 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2696808 frame=151 event=66 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2713796 frame=152 event=66 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2731497 frame=153 event=66 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2749249 frame=154 event=66 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2767007 frame=155 event=66 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2784713 frame=156 event=66 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2802256 frame=157 event=66 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=2820019 frame=158 event=67 type=MouseButtonReleased hasFocusNow=1 queueFocus=1 button=0 pixel=(743,334) world=(743,334) cell=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2820196 frame=158 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2837383 frame=159 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2855071 frame=160 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2872741 frame=161 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2890483 frame=162 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2908190 frame=163 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2925872 frame=164 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2943586 frame=165 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2960803 frame=166 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2978163 frame=167 event=67 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=2995432 frame=168 event=67 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3013298 frame=169 event=68 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3013376 frame=169 event=69 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3013491 frame=169 event=69 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3031009 frame=170 event=70 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3031093 frame=170 event=71 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3031210 frame=170 event=71 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3048742 frame=171 event=72 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3048829 frame=171 event=73 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3048956 frame=171 event=73 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3066385 frame=172 event=74 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3066468 frame=172 event=75 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3066578 frame=172 event=75 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3084137 frame=173 event=76 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3084226 frame=173 event=77 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3084348 frame=173 event=77 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3100944 frame=174 event=78 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3101062 frame=174 event=79 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3101177 frame=174 event=79 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3118581 frame=175 event=80 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3118657 frame=175 event=81 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3118760 frame=175 event=81 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3136295 frame=176 event=82 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3136392 frame=176 event=83 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3136500 frame=176 event=83 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3153946 frame=177 event=84 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3154028 frame=177 event=85 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3154137 frame=177 event=85 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3171637 frame=178 event=86 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3171727 frame=178 event=87 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3171822 frame=178 event=87 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3189395 frame=179 event=88 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3189556 frame=179 event=89 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3189711 frame=179 event=89 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3206822 frame=180 event=90 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3206919 frame=180 event=91 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3207077 frame=180 event=91 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3224163 frame=181 event=91 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3241901 frame=182 event=91 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3259635 frame=183 event=91 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3277759 frame=184 event=92 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3277864 frame=184 event=93 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3278027 frame=184 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3295022 frame=185 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3312492 frame=186 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3330208 frame=187 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3347925 frame=188 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3365648 frame=189 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3383339 frame=190 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3401032 frame=191 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3418648 frame=192 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3436328 frame=193 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3454013 frame=194 event=93 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3471742 frame=195 event=93 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=3489755 frame=196 event=94 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=3489883 frame=196 event=95 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=3490074 frame=196 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3506475 frame=197 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3524008 frame=198 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3541713 frame=199 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3559379 frame=200 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3576233 frame=201 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3593211 frame=202 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3610923 frame=203 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3628643 frame=204 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3646457 frame=205 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3664025 frame=206 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3681719 frame=207 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3699447 frame=208 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3717157 frame=209 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3734826 frame=210 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3752484 frame=211 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3770136 frame=212 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3787847 frame=213 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3805531 frame=214 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3822541 frame=215 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3840259 frame=216 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3857988 frame=217 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3875659 frame=218 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3893445 frame=219 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3910801 frame=220 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3928491 frame=221 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3946210 frame=222 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3963050 frame=223 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3980485 frame=224 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=3998152 frame=225 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4015870 frame=226 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4033370 frame=227 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4051064 frame=228 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4068699 frame=229 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4086213 frame=230 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4103879 frame=231 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4121554 frame=232 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4139262 frame=233 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4156362 frame=234 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4174041 frame=235 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4191825 frame=236 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4209109 frame=237 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4226679 frame=238 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4244343 frame=239 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4262106 frame=240 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4279809 frame=241 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4297532 frame=242 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4316476 frame=243 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4332958 frame=244 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4350470 frame=245 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4368120 frame=246 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4385818 frame=247 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4403475 frame=248 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4421149 frame=249 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4438829 frame=250 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4456497 frame=251 event=95 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4474173 frame=252 event=95 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4492031 frame=253 event=96 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4492066 frame=253 event=97 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4492118 frame=253 event=97 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4508842 frame=254 event=98 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4508884 frame=254 event=99 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4508946 frame=254 event=99 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4526499 frame=255 event=100 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4526523 frame=255 event=101 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4526565 frame=255 event=101 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4544093 frame=256 event=102 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4544112 frame=256 event=103 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4544152 frame=256 event=103 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4561686 frame=257 event=104 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4561698 frame=257 event=105 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4561731 frame=257 event=105 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4579348 frame=258 event=106 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4579356 frame=258 event=107 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4579381 frame=258 event=107 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4596983 frame=259 event=108 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4596990 frame=259 event=109 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4597014 frame=259 event=109 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4614711 frame=260 event=110 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4614719 frame=260 event=111 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4614744 frame=260 event=111 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4632355 frame=261 event=112 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4632368 frame=261 event=113 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4632392 frame=261 event=113 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4650054 frame=262 event=114 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4650061 frame=262 event=115 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4650084 frame=262 event=115 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4667749 frame=263 event=116 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4667756 frame=263 event=117 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4667793 frame=263 event=117 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4685440 frame=264 event=118 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4685448 frame=264 event=119 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4685474 frame=264 event=119 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4702871 frame=265 event=120 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4702892 frame=265 event=121 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4702932 frame=265 event=121 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4720527 frame=266 event=122 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4720540 frame=266 event=123 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4720574 frame=266 event=123 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4738182 frame=267 event=124 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4738192 frame=267 event=125 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4738220 frame=267 event=125 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4755857 frame=268 event=126 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4755866 frame=268 event=127 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4755894 frame=268 event=127 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4773805 frame=269 event=128 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4773816 frame=269 event=129 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4773850 frame=269 event=129 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4791322 frame=270 event=129 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4808331 frame=271 event=129 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4826465 frame=272 event=130 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4826558 frame=272 event=131 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4826682 frame=272 event=131 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4844155 frame=273 event=132 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4844264 frame=273 event=133 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4844430 frame=273 event=133 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4861859 frame=274 event=134 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4861958 frame=274 event=135 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4862102 frame=274 event=135 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4879423 frame=275 event=136 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4879506 frame=275 event=137 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4879612 frame=275 event=137 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4897148 frame=276 event=138 type=MouseMoved hasFocusNow=1 queueFocus=1
+EVENT run=1795728129167370-37561 pid=37561 us=4897231 frame=276 event=139 type=MouseMoved hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4897344 frame=276 event=139 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=4915425 frame=277 event=140 type=Other hasFocusNow=1 queueFocus=1
+DRAW run=1795728129167370-37561 pid=37561 us=4915626 frame=277 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4932660 frame=278 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4950304 frame=279 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4968097 frame=280 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=4985024 frame=281 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5002932 frame=282 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5020319 frame=283 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5038027 frame=284 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5055670 frame=285 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5073342 frame=286 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5091031 frame=287 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5108643 frame=288 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5126411 frame=289 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5144078 frame=290 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5161686 frame=291 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5179413 frame=292 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5197076 frame=293 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5214769 frame=294 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5231713 frame=295 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5249405 frame=296 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5267078 frame=297 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5284770 frame=298 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5302360 frame=299 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5320042 frame=300 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5337718 frame=301 event=140 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5355455 frame=302 event=140 selected=(1,7)
+EVENT run=1795728129167370-37561 pid=37561 us=5383016 frame=303 event=141 type=FocusLost hasFocusNow=0 queueFocus=0
+DRAW run=1795728129167370-37561 pid=37561 us=5383131 frame=303 event=141 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5390375 frame=304 event=141 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5408054 frame=305 event=141 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5425719 frame=306 event=141 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5442763 frame=307 event=141 selected=(1,7)
+DRAW run=1795728129167370-37561 pid=37561 us=5460444 frame=308 event=141 selected=(1,7)

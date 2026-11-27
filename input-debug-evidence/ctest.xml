@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Darwin-c++"
+	tests="24"
+	failures="0"
+	disabled="0"
+	skipped="2"
+	hostname="MacBook-Air-Dmitrii-Unku.local"
+	time="2"
+	timestamp="2026-11-25T13:02:21"
+	>
+	<testcase name="audit.coordinates" classname="audit.coordinates" time="0.941712" status="run">
+		<properties/>
+		<system-out>PASS coordinates
+</system-out>
+	</testcase>
+	<testcase name="audit.bounds" classname="audit.bounds" time="0.00676212" status="run">
+		<properties/>
+		<system-out>PASS bounds
+</system-out>
+	</testcase>
+	<testcase name="audit.ship" classname="audit.ship" time="0.00667283" status="run">
+		<properties/>
+		<system-out>PASS ship
+</system-out>
+	</testcase>
+	<testcase name="audit.placement" classname="audit.placement" time="0.00562117" status="run">
+		<properties/>
+		<system-out>PASS placement
+</system-out>
+	</testcase>
+	<testcase name="audit.composition" classname="audit.composition" time="0.00619763" status="run">
+		<properties/>
+		<system-out>PASS composition
+</system-out>
+	</testcase>
+	<testcase name="audit.shots" classname="audit.shots" time="0.00582821" status="run">
+		<properties/>
+		<system-out>PASS shots
+</system-out>
+	</testcase>
+	<testcase name="audit.invalid_shots" classname="audit.invalid_shots" time="0.00687971" status="run">
+		<properties/>
+		<system-out>PASS invalid_shots
+</system-out>
+	</testcase>
+	<testcase name="audit.victory" classname="audit.victory" time="0.00591121" status="run">
+		<properties/>
+		<system-out>PASS victory
+</system-out>
+	</testcase>
+	<testcase name="audit.copy_player" classname="audit.copy_player" time="0.00503329" status="run">
+		<properties/>
+		<system-out>PASS copy_player
+</system-out>
+	</testcase>
+	<testcase name="audit.human_input" classname="audit.human_input" time="0.00602479" status="run">
+		<properties/>
+		<system-out>PASS human_input
+</system-out>
+	</testcase>
+	<testcase name="audit.human_eof" classname="audit.human_eof" time="0.0054935" status="run">
+		<properties/>
+		<system-out>PASS human_eof
+</system-out>
+	</testcase>
+	<testcase name="audit.random_fleet" classname="audit.random_fleet" time="0.171987" status="run">
+		<properties/>
+		<system-out>Validated 1000 fleets, seeds 0..999
+PASS random_fleet
+</system-out>
+	</testcase>
+	<testcase name="audit.game_script" classname="audit.game_script" time="0.0063915" status="run">
+		<properties/>
+		<system-out>PASS game_script
+</system-out>
+	</testcase>
+	<testcase name="audit.game_sunk_turn" classname="audit.game_sunk_turn" time="0.006125" status="run">
+		<properties/>
+		<system-out>PASS game_sunk_turn
+</system-out>
+	</testcase>
+	<testcase name="audit.game_second_wins" classname="audit.game_second_wins" time="0.00580529" status="run">
+		<properties/>
+		<system-out>PASS game_second_wins
+</system-out>
+	</testcase>
+	<testcase name="audit.game_choose_error" classname="audit.game_choose_error" time="0.00612829" status="run">
+		<properties/>
+		<system-out>PASS game_choose_error
+</system-out>
+	</testcase>
+	<testcase name="audit.bot_unique" classname="audit.bot_unique" time="0.00663154" status="run">
+		<properties/>
+		<system-out>PASS bot_unique
+</system-out>
+	</testcase>
+	<testcase name="audit.bot_sunk" classname="audit.bot_sunk" time="0.44675" status="run">
+		<properties/>
+		<system-out>Validated 680 sunk-ship exclusion geometries (including B5-C5 and A1)
+PASS bot_sunk
+</system-out>
+	</testcase>
+	<testcase name="audit.bot_knowledge" classname="audit.bot_knowledge" time="0.00829367" status="run">
+		<properties/>
+		<system-out>PASS bot_knowledge
+</system-out>
+	</testcase>
+	<testcase name="audit.integration" classname="audit.integration" time="0.1839" status="run">
+		<properties/>
+		<system-out>100 games, seeds 10000..10099; shots 105..162; wins 51/49
+PASS integration
+</system-out>
+	</testcase>
+	<testcase name="audit.placement_after_shots" classname="audit.placement_after_shots" time="0.00684371" status="run">
+		<properties/>
+		<system-out>PASS placement_after_shots
+</system-out>
+	</testcase>
+	<testcase name="audit.manual_placement" classname="audit.manual_placement" time="0.00570183" status="notrun">
+		<skipped message="SKIP_RETURN_CODE=77"/>
+		<properties/>
+		<system-out>SKIP manual_placement: No manual placement function in current sources.
+</system-out>
+	</testcase>
+	<testcase name="audit.generation_exhaustion" classname="audit.generation_exhaustion" time="0.00750904" status="notrun">
+		<skipped message="SKIP_RETURN_CODE=77"/>
+		<properties/>
+		<system-out>SKIP generation_exhaustion: Natural exhaustion not forced; loop limits/restart reviewed statically.
+</system-out>
+	</testcase>
+	<testcase name="visual.fleet_data" classname="visual.fleet_data" time="0.604151" status="run">
+		<properties/>
+		<system-out>PASS: 1000 fleets, 10000 visuals, 20000 decks; one submarine; both directions
+</system-out>
+	</testcase>
+</testsuite>

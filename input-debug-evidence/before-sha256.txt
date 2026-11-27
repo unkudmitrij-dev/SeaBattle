@@ -1,0 +1,3 @@
+140e36696f5224c4a179831ea2f97a3b53c21ad89679ad26453578f441399103  visual_main.cpp
+cbf6d032949989aca70e97fdb5b5ecdfed497f5bcfb3aecadfcc63cf2d191775  BoardView.cpp
+409bd5c79da025b0dc3ab66c5aadf32d64ca17941fc87ca8edb0ee315968267d  cmake-build-debug/SeaBattleVisual

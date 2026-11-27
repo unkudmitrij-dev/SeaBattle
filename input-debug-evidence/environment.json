@@ -1,0 +1,7 @@
+{
+  "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342\n",
+  "architecture": "arm64\n",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "CLion": "2025.1.2",
+  "SFML": "3.1.0 (local Config.hpp)"
+}

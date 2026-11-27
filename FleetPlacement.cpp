@@ -1,5 +1,7 @@
 #include "FleetPlacement.h"
 #include <vector>
+#include <cstdlib>
+#include <stdexcept>
 
 bool FleetPlacement::hasStandartComposition(const std::vector<ShipPlacement>& fleet) {
     int oneDeckCount = 0;

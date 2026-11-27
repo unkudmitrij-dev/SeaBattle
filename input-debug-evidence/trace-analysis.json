@@ -1,0 +1,79 @@
+[
+  {
+    "log": "input-1795600873531975-27518.log",
+    "events": 463,
+    "valid_left_press": 8,
+    "transitions": 8,
+    "draws": 8726,
+    "errors": [],
+    "closed": true,
+    "press": 8,
+    "release": 8
+  },
+  {
+    "log": "input-1795601055998339-27790.log",
+    "events": 307,
+    "valid_left_press": 13,
+    "transitions": 13,
+    "draws": 514,
+    "errors": [],
+    "closed": true,
+    "press": 13,
+    "release": 13
+  },
+  {
+    "log": "input-1795622987358985-29515.log",
+    "events": 204,
+    "valid_left_press": 0,
+    "transitions": 0,
+    "draws": 580,
+    "errors": [],
+    "closed": true,
+    "press": 0,
+    "release": 0
+  },
+  {
+    "log": "input-1795622989436260-29535.log",
+    "events": 77,
+    "valid_left_press": 0,
+    "transitions": 0,
+    "draws": 360,
+    "errors": [],
+    "closed": true,
+    "press": 0,
+    "release": 0
+  },
+  {
+    "log": "input-1795635665790476-31025.log",
+    "events": 2819,
+    "valid_left_press": 13,
+    "transitions": 13,
+    "draws": 3201,
+    "errors": [],
+    "closed": true,
+    "press": 13,
+    "release": 13
+  },
+  {
+    "log": "input-1795635821896987-31055.log",
+    "events": 1657,
+    "valid_left_press": 12,
+    "transitions": 12,
+    "draws": 3262,
+    "errors": [],
+    "closed": true,
+    "press": 12,
+    "release": 12
+  },
+  {
+    "log": "input-1795727890587947-37288.log",
+    "events": 151,
+    "valid_left_press": 2,
+    "transitions": 2,
+    "draws": 322,
+    "errors": [],
+    "closed": true,
+    "press": 2,
+    "release": 2
+  }
+]

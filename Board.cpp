@@ -1,5 +1,10 @@
 #include "Board.h"
 #include <stdexcept>
+
+const std::vector<Ship>& Board::ships() const {
+    return ships_;
+}
+
 bool Board::fitsOnBoard(Coordinate start, int lengh, Direction direction) const {
     if (!start.IsInside() || lengh < 1 || lengh > 4) {
         return false;

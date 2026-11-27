@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.31)
 project(SeaBattle)
 
 set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(SeaBattle main.cpp
         GameTypes.h
@@ -19,8 +20,7 @@ add_executable(SeaBattle main.cpp
         Game.cpp
         Game.h
         ComputerPlayer.cpp
-        ComputerPlayer.h
-        visual_main.cpp)
+        ComputerPlayer.h)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -37,4 +37,51 @@ if(BUILD_TESTING)
         add_test(NAME audit.${scenario} COMMAND SeaBattleAuditTests ${scenario})
         set_tests_properties(audit.${scenario} PROPERTIES TIMEOUT 30 SKIP_RETURN_CODE 77)
     endforeach()
+endif()
+
+include(FetchContent)
+
+# Пока подключаем графику, без звука и сети.
+set(SFML_BUILD_AUDIO OFF CACHE BOOL "" FORCE)
+set(SFML_BUILD_NETWORK OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+        SFML
+        GIT_REPOSITORY https://github.com/SFML/SFML.git
+        GIT_TAG 3.1.0
+        GIT_SHALLOW ON
+        EXCLUDE_FROM_ALL
+        SYSTEM
+)
+
+FetchContent_MakeAvailable(SFML)
+
+# Графика использует настоящие Board и FleetPlacement.
+add_executable(SeaBattleVisual
+        visual_main.cpp BoardView.cpp BoardView.h FleetVisuals.cpp FleetVisuals.h
+        Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp)
+
+target_compile_features(SeaBattleVisual PRIVATE cxx_std_17)
+target_link_libraries(SeaBattleVisual PRIVATE SFML::Graphics)
+
+if(APPLE)
+    set_target_properties(SeaBattleVisual PROPERTIES
+            MACOSX_BUNDLE TRUE
+            MACOSX_BUNDLE_GUI_IDENTIFIER "local.seabattle.visual"
+            MACOSX_BUNDLE_BUNDLE_NAME "SeaBattleVisual")
+endif()
+
+add_custom_command(TARGET SeaBattleVisual POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:SeaBattleVisual>/assets"
+        VERBATIM)
+
+if(BUILD_TESTING)
+    add_executable(SeaBattleVisualDataTests
+            tests/visual_data_tests.cpp FleetVisuals.cpp
+            Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp)
+    target_include_directories(SeaBattleVisualDataTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_test(NAME visual.fleet_data COMMAND SeaBattleVisualDataTests)
+    set_tests_properties(visual.fleet_data PROPERTIES TIMEOUT 30)
 endif()
