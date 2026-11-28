@@ -50,6 +50,9 @@ FetchContent_Declare(
         GIT_REPOSITORY https://github.com/SFML/SFML.git
         GIT_TAG 3.1.0
         GIT_SHALLOW ON
+        PATCH_COMMAND ${CMAKE_COMMAND}
+            -DSFML_SOURCE_DIR=<SOURCE_DIR>
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EnableSfmlRetina.cmake
         EXCLUDE_FROM_ALL
         SYSTEM
 )
@@ -58,7 +61,9 @@ FetchContent_MakeAvailable(SFML)
 
 # Графика использует настоящие Board и FleetPlacement.
 add_executable(SeaBattleVisual
-        visual_main.cpp BoardView.cpp BoardView.h FleetVisuals.cpp FleetVisuals.h
+        visual_main.cpp GameWindow.cpp GameWindow.h
+        BoardView.cpp BoardView.h FleetVisuals.cpp FleetVisuals.h
+        ShipResources.cpp ShipResources.h
         Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp)
 
 target_compile_features(SeaBattleVisual PRIVATE cxx_std_17)

@@ -4,7 +4,7 @@
 #include <vector>
 
 // Тип картинки. В игровой модели и крейсер, и подлодка имеют длину 3.
-// Порядок значений совпадает с таблицей картинок в BoardView.cpp.
+// Порядок значений совпадает с таблицами в ShipResources.cpp и BoardView.cpp.
 enum class ShipVisualType {
     Patrol,
     Destroyer,

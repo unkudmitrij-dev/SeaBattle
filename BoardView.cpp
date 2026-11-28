@@ -1,76 +1,22 @@
 #include "BoardView.h"
 #include <cmath>
-#include <iostream>
 #include <stdexcept>
-#include <string>
 
-// Настройки картинок используются только в этом файле.
-struct Appearance {
-    const char* name; // Начало имени PNG-файла.
-    float originY; // На какой высоте картинки находится точка привязки.
-    float curve[5]; // Коэффициенты границы воды, подобранные под исходный PNG.
-    bool tintWater; // Нужно ли окрашивать подводную часть шейдером.
-};
-
-// Порядок соответствует ShipVisualType. Исходные PNG не изменяются.
-static const Appearance appearances[] = {
-    {"patrol_1", 0.60f, {0.354931f, 0.272416f, 2.395760f, -3.033237f, 0.772128f}, true},
-    {"destroyer_2", 0.62f, {0.278802f, 0.632917f, 0.920485f, -0.805587f, -0.104639f}, true},
-    {"cruiser_3", 0.64f, {0.246068f, 1.207315f, -1.323616f, 2.268058f, -1.495189f}, true},
-    {"submarine_3", 0.50f, {0.f, 0.f, 0.f, 0.f, 0.f}, false},
-    {"battleship_4", 0.62f, {0.157602f, 1.460657f, -1.546440f, 1.885152f, -0.993258f}, true}
-};
+// Высота точки привязки в долях изображения; порядок соответствует ShipVisualType.
+static constexpr float shipOriginY[] = {0.60f, 0.62f, 0.64f, 0.50f, 0.62f};
 static const sf::Color waterColor(85, 150, 180);
 
 static bool sameCell(Coordinate a, Coordinate b) {
     return a.row == b.row && a.col == b.col;
 }
 
-BoardView::BoardView(const std::filesystem::path& assetsDirectory,
+BoardView::BoardView(ShipResources& resources,
                      sf::Vector2f origin, sf::Vector2f cellSize)
-    : origin_(origin), cellSize_(cellSize) {
+    : resources_(resources), origin_(origin), cellSize_(cellSize) {
     if (cellSize.x <= 0.f || cellSize.y <= 0.f) {
         throw std::invalid_argument("Cell size must be positive");
     }
-    loadTextures(assetsDirectory);
-    loadWaterShader(assetsDirectory);
     prepareCellShape();
-}
-
-void BoardView::loadTextures(const std::filesystem::path& assetsDirectory) {
-    for (int type = 0; type < TypeCount; ++type) {
-        for (int orientation = 0; orientation < 2; ++orientation) {
-            std::string suffix = "_SE.png";
-            if (orientation == 1) {
-                suffix = "_SW.png";
-            }
-            const std::filesystem::path path = assetsDirectory / "ships" /
-                (std::string(appearances[type].name) + suffix);
-            if (!textures_[type][orientation].loadFromFile(path)) {
-                throw std::runtime_error("Cannot load image: " + path.string());
-            }
-            textures_[type][orientation].setSmooth(true);
-            // Для сильного уменьшения картинки используем mipmap.
-            if (!textures_[type][orientation].generateMipmap()) {
-                std::cerr << "Mipmap unavailable: " << path << '\n';
-            }
-        }
-    }
-}
-
-void BoardView::loadWaterShader(const std::filesystem::path& assetsDirectory) {
-    const std::filesystem::path shaderPath = assetsDirectory / "shaders" / "ship_water.frag";
-    if (sf::Shader::isAvailable()) {
-        if (!waterShader_.loadFromFile(shaderPath, sf::Shader::Type::Fragment)) {
-            throw std::runtime_error("Cannot load shader: " + shaderPath.string());
-        }
-        waterAvailable_ = true;
-        waterShader_.setUniform("texture", sf::Shader::CurrentTexture);
-        waterShader_.setUniform("waterColor", sf::Glsl::Vec3(
-            waterColor.r / 255.f, waterColor.g / 255.f, waterColor.b / 255.f));
-    } else {
-        std::cerr << "Shaders unavailable; showing the original ship images.\n";
-    }
 }
 
 void BoardView::prepareCellShape() {
@@ -113,12 +59,17 @@ static bool shouldShowShip(const Board& board, const ShipVisual& ship, bool show
     return board.cellAt(ship.start) == CellState::Sunk;
 }
 
+void BoardView::updateFleet(const Board& board) {
+    ships_ = makeFleetVisuals(board);
+}
+
 void BoardView::draw(sf::RenderTarget& target, const Board& board,
                      Coordinate hovered, Coordinate selected, bool showAllShips) {
     drawCells(target, hovered, selected);
 
-    std::vector<ShipVisual> ships = makeFleetVisuals(board);
-    for (const ShipVisual& ship : ships) {
+    // Используем кэшированный список кораблей вместо пересоздания каждый кадр.
+    // Видимость потопленных определяем по актуальному Board.
+    for (const ShipVisual& ship : ships_) {
         if (shouldShowShip(board, ship, showAllShips)) {
             drawShip(target, ship);
         }
@@ -149,40 +100,19 @@ void BoardView::drawCells(sf::RenderTarget& target, Coordinate hovered,
 
 void BoardView::drawShip(sf::RenderTarget& target, const ShipVisual& ship) {
     const int type = static_cast<int>(ship.type);
-    const bool horizontal = ship.direction == Direction::Horizontal;
-    int orientation = 0;
-    if (!horizontal) {
-        orientation = 1;
-    }
-    const sf::Texture& texture = textures_[type][orientation];
-    const Appearance& appearance = appearances[type];
+    const sf::Texture& texture = resources_.texture(ship.type, ship.direction);
     const sf::Vector2u size = texture.getSize();
-    // Спрайт временный; текстуры принадлежат BoardView и живут дольше спрайта.
+    // Спрайт временный; текстуры принадлежат ShipResources и живут дольше спрайта.
     sf::Sprite sprite(texture);
-    sprite.setOrigin({size.x / 2.f, size.y * appearance.originY});
+    sprite.setOrigin({size.x / 2.f, size.y * shipOriginY[type]});
     const float scale = (ship.length * cellSize_.x / 2.f) / size.x;
     sprite.setScale({scale, scale});
-    const float halfSpan = (ship.length - 1) / 2.f;
-    float row = ship.start.row;
-    float col = ship.start.col;
-    if (horizontal) {
-        col += halfSpan;
-    } else {
-        row += halfSpan;
-    }
+    // Середина корабля через ShipVisual::lastCell().
+    const Coordinate end = ship.lastCell();
+    const float row = (ship.start.row + end.row) / 2.f;
+    const float col = (ship.start.col + end.col) / 2.f;
     sprite.setPosition(cellCenter(row, col));
-    if (waterAvailable_ && appearance.tintWater) {
-        // Передаём пять коэффициентов кривой в программу окрашивания пикселей.
-        waterShader_.setUniform("curve", sf::Glsl::Vec4(
-            appearance.curve[0], appearance.curve[1],
-            appearance.curve[2], appearance.curve[3]));
-        waterShader_.setUniform("curve4", appearance.curve[4]);
-        waterShader_.setUniform("mirrored", !horizontal);
-        target.draw(sprite, &waterShader_);
-    } else {
-        // У подлодки подводный оттенок уже есть в исходнике.
-        target.draw(sprite);
-    }
+    target.draw(sprite);
 }
 
 
