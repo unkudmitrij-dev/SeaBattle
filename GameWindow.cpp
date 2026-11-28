@@ -1,15 +1,16 @@
 #include "GameWindow.h"
 #include "FleetPlacement.h"
 
-#include <iostream>
+#include <stdexcept>
 
 // -----------------------------------------------------------------
-// Конструктор: создаёт окно, два поля и два отображения.
+// Игроки создаются до Game, окно и ресурсы — до отображений.
 // srand() уже вызван в main() до создания GameWindow.
 // -----------------------------------------------------------------
 GameWindow::GameWindow(const std::filesystem::path& assets)
-    : playerBoard_(FleetPlacement::generateRandomBoard()),
-      enemyBoard_(FleetPlacement::generateRandomBoard()),
+    : human_(FleetPlacement::generateRandomBoard()),
+      computer_(FleetPlacement::generateRandomBoard()),
+      game_(human_, computer_),
       selectedCell_({-1, -1}),
       window_(sf::VideoMode({1280, 720}),
               "Sea Battle - 10 ships | R: new fleet",
@@ -17,17 +18,15 @@ GameWindow::GameWindow(const std::filesystem::path& assets)
               []() { sf::ContextSettings s; s.antiAliasingLevel = 4; return s; }()),
       shipResources_(assets),
       playerView_(shipResources_, {350.f, 200.f}, {60.f, 36.f}),
-      enemyView_(shipResources_, {1050.f, 200.f}, {60.f, 36.f}),
-      trace_(window_.hasFocus()),
-      frameNumber_(0)
+      enemyView_(shipResources_, {1050.f, 200.f}, {60.f, 36.f})
 {
     updateWindowView();
     window_.setFramerateLimit(60);
     window_.setKeyRepeatEnabled(false);
 
     // Начальное кэширование списков кораблей.
-    playerView_.updateFleet(playerBoard_);
-    enemyView_.updateFleet(enemyBoard_);
+    playerView_.updateFleet(human_.board());
+    enemyView_.updateFleet(computer_.board());
 
     showStatus("Select a cell on the RIGHT");
 }
@@ -37,12 +36,12 @@ GameWindow::GameWindow(const std::filesystem::path& assets)
 // -----------------------------------------------------------------
 void GameWindow::run() {
     while (window_.isOpen()) {
-        ++frameNumber_;
         processEvents();
 
         if (!window_.isOpen()) {
             break;
         }
+        updateComputerTurn();
         draw();
     }
 }
@@ -52,8 +51,6 @@ void GameWindow::run() {
 // -----------------------------------------------------------------
 void GameWindow::processEvents() {
     while (std::optional<sf::Event> event = window_.pollEvent()) {
-        trace_.event(*event, frameNumber_, window_, enemyView_);
-
         if (event->is<sf::Event::Closed>()) {
             window_.close();
             break;
@@ -84,8 +81,7 @@ void GameWindow::handleKey(const sf::Event::KeyPressed& key) {
     if (key.scancode == sf::Keyboard::Scancode::R) {
         reset();
     } else if (key.scancode == sf::Keyboard::Scancode::Space) {
-        std::string result = shootSelectedCell();
-        showStatus(result);
+        shootSelectedCell();
     }
 }
 
@@ -105,40 +101,29 @@ void GameWindow::handleClick(const sf::Event::MouseButtonPressed& click) {
         bool sameRow = clickedCell.row == selectedCell_.row;
         bool sameCol = clickedCell.col == selectedCell_.col;
         if (sameRow && sameCol) {
-            setSelection({-1, -1}, "visual_main:left-press");
-            std::cout << "Selection cleared\n";
+            selectedCell_ = {-1, -1};
         } else {
-            setSelection(clickedCell, "visual_main:left-press");
-            std::cout << "Selected: row=" << clickedCell.row
-                      << ", col=" << clickedCell.col << '\n';
+            selectedCell_ = clickedCell;
         }
     } else {
         // Клик по своему полю или фону снимает выбор.
-        setSelection({-1, -1}, "visual_main:outside-enemy");
+        selectedCell_ = {-1, -1};
         showStatus("Select a cell on the RIGHT");
     }
-}
-
-// -----------------------------------------------------------------
-// Единый метод изменения выбора с записью перехода.
-// -----------------------------------------------------------------
-void GameWindow::setSelection(Coordinate newSelection, const std::string& reason) {
-    Coordinate previous = selectedCell_;
-    selectedCell_ = newSelection;
-    trace_.transition(frameNumber_, previous, selectedCell_, reason);
 }
 
 // -----------------------------------------------------------------
 // Создание новых флотов и обновление кэшированных списков.
 // -----------------------------------------------------------------
 void GameWindow::reset() {
-    playerBoard_ = FleetPlacement::generateRandomBoard();
-    enemyBoard_ = FleetPlacement::generateRandomBoard();
+    game_.reset(FleetPlacement::generateRandomBoard(),
+                FleetPlacement::generateRandomBoard());
+    computerShotClock_.restart();
 
-    playerView_.updateFleet(playerBoard_);
-    enemyView_.updateFleet(enemyBoard_);
+    playerView_.updateFleet(human_.board());
+    enemyView_.updateFleet(computer_.board());
 
-    setSelection({-1, -1}, "visual_main:R");
+    selectedCell_ = {-1, -1};
     showStatus("New fleets. Select a cell on the RIGHT");
 }
 
@@ -151,61 +136,83 @@ void GameWindow::draw() {
     Coordinate hoveredCell = enemyView_.cellAtPosition(mousePosition);
 
     window_.clear(sf::Color(70, 125, 155));
-    trace_.draw(frameNumber_, selectedCell_);
+
+    const Board& playerBoard = human_.board();
+    const Board& enemyBoard = computer_.board();
 
     // Своё поле: корабли видны всегда, выбор невозможен.
-    playerView_.draw(window_, playerBoard_, {-1, -1}, {-1, -1}, true);
+    playerView_.draw(window_, playerBoard, {-1, -1}, {-1, -1}, true);
     // Поле противника: видны отметки и потопленные корабли.
-    enemyView_.draw(window_, enemyBoard_, hoveredCell, selectedCell_, false);
+    enemyView_.draw(window_, enemyBoard, hoveredCell, selectedCell_, false);
 
     window_.display();
 }
 
-// -----------------------------------------------------------------
-// Выстрел в выбранную клетку. Возвращает сообщение для заголовка.
-// -----------------------------------------------------------------
-std::string GameWindow::shootSelectedCell() {
+// Space передаёт выбранную цель в Game; HumanPlayer::chooseShot() здесь не нужен.
+void GameWindow::shootSelectedCell() {
+    if (game_.winner() != nullptr || &game_.currentPlayer() != &human_) {
+        return;
+    }
     if (!selectedCell_.IsInside()) {
-        return "Select a cell first";
-    }
-    if (enemyBoard_.allShipsSunk()) {
-        return "All ships sunk! Press R for a new fleet";
+        showStatus("Select a cell first");
+        return;
     }
 
-    CellState state = enemyBoard_.cellAt(selectedCell_);
-    if (state == CellState::Miss || state == CellState::Hit || state == CellState::Sunk) {
-        return "Already fired at this cell";
+    try {
+        ShotResult result = game_.shoot(human_, selectedCell_);
+        computerShotClock_.restart();
+        showShot(human_, selectedCell_, result);
+    } catch (const std::invalid_argument& error) {
+        showStatus(error.what());
+    } catch (const std::out_of_range& error) {
+        showStatus(error.what());
     }
-
-    ShotResult result = enemyBoard_.recieveShot(selectedCell_);
-
-    // Столбцы A..J, строки 1..10.
-    char column = static_cast<char>('A' + selectedCell_.col);
-    std::string message = std::string(1, column) + std::to_string(selectedCell_.row + 1);
-    switch (result.outcome) {
-        case ShotOutcome::Miss:
-            message += ": Miss";
-            break;
-        case ShotOutcome::Hit:
-            message += ": Hit";
-            break;
-        case ShotOutcome::Sunk:
-            message += ": Sunk";
-            break;
-    }
-    if (enemyBoard_.allShipsSunk()) {
-        message += " | All ships sunk!";
-    }
-    return message;
 }
 
-// -----------------------------------------------------------------
-// Заголовок окна и консоль.
-// -----------------------------------------------------------------
+void GameWindow::updateComputerTurn() {
+    if (game_.winner() != nullptr || &game_.currentPlayer() != &computer_) {
+        return;
+    }
+    // По одному выстрелу с интервалом: события и отрисовка не блокируются.
+    if (computerShotClock_.getElapsedTime() < sf::seconds(0.45f)) {
+        return;
+    }
+    Coordinate target = computer_.chooseShot();
+    ShotResult result = game_.shoot(computer_, target);
+    computerShotClock_.restart();
+    showShot(computer_, target, result);
+}
+
+void GameWindow::showShot(const Player& attacker, Coordinate target,
+                          const ShotResult& result) {
+    std::string message = &attacker == &human_ ? "You: " : "Computer: ";
+    message += static_cast<char>('A' + target.col);
+    message += std::to_string(target.row + 1);
+    switch (result.outcome) {
+        case ShotOutcome::Miss:
+            message += " - Miss";
+            break;
+        case ShotOutcome::Hit:
+            message += " - Hit";
+            break;
+        case ShotOutcome::Sunk:
+            message += " - Sunk";
+            break;
+    }
+    showStatus(message);
+}
+
 void GameWindow::showStatus(const std::string& message) {
-    window_.setTitle("Sea Battle | LEFT: YOU | RIGHT: ENEMY | " + message
-                     + " | Space: fire | R: reset");
-    std::cout << message << '\n';
+    std::string turn;
+    if (game_.winner() != nullptr) {
+        turn = game_.winner() == &human_ ? "YOU WIN" : "COMPUTER WINS";
+    } else {
+        turn = &game_.currentPlayer() == &human_ ? "Your turn" : "Computer's turn";
+    }
+    const std::string title = "Sea Battle | LEFT: YOU | RIGHT: ENEMY | " + turn
+        + " | " + message + " | Space: fire | R: reset";
+    // Сообщения об ошибках ядра содержат русский текст в UTF-8.
+    window_.setTitle(sf::String::fromUtf8(title.begin(), title.end()));
 }
 
 // -----------------------------------------------------------------

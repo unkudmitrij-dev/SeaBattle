@@ -64,7 +64,8 @@ add_executable(SeaBattleVisual
         visual_main.cpp GameWindow.cpp GameWindow.h
         BoardView.cpp BoardView.h FleetVisuals.cpp FleetVisuals.h
         ShipResources.cpp ShipResources.h
-        Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp)
+        Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp
+        Game.cpp Player.cpp HumanPlayer.cpp ComputerPlayer.cpp)
 
 target_compile_features(SeaBattleVisual PRIVATE cxx_std_17)
 target_link_libraries(SeaBattleVisual PRIVATE SFML::Graphics)
@@ -89,4 +90,19 @@ if(BUILD_TESTING)
     target_include_directories(SeaBattleVisualDataTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME visual.fleet_data COMMAND SeaBattleVisualDataTests)
     set_tests_properties(visual.fleet_data PROPERTIES TIMEOUT 30)
+
+    add_executable(SeaBattleGameStepTests
+            tests/game_step_tests.cpp Game.cpp Player.cpp HumanPlayer.cpp ComputerPlayer.cpp
+            Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp FleetVisuals.cpp)
+    target_include_directories(SeaBattleGameStepTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_test(NAME game.steps COMMAND SeaBattleGameStepTests)
+    set_tests_properties(game.steps PROPERTIES TIMEOUT 30)
+
+    add_executable(SeaBattleVisualGameTests
+            tests/visual_game_tests.cpp Game.cpp Player.cpp HumanPlayer.cpp ComputerPlayer.cpp
+            BoardView.cpp ShipResources.cpp FleetVisuals.cpp Board.cpp Ship.cpp GameTypes.cpp)
+    target_include_directories(SeaBattleVisualGameTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(SeaBattleVisualGameTests PRIVATE SFML::Graphics)
+    add_test(NAME visual.game COMMAND SeaBattleVisualGameTests ${CMAKE_CURRENT_SOURCE_DIR}/assets)
+    set_tests_properties(visual.game PROPERTIES TIMEOUT 30 LABELS graphics)
 endif()

@@ -59,3 +59,13 @@ void ComputerPlayer::onShotResult(
         }
     }
 }
+
+void ComputerPlayer::reset(const Board& board) {
+    Player::reset(board);
+    // Новый флот соперника не связан со знаниями из предыдущей партии.
+    for (auto& row : forbidden_) {
+        for (bool& cell : row) {
+            cell = false;
+        }
+    }
+}

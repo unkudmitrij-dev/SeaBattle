@@ -6,8 +6,7 @@
 #include <iostream>
 #include <stdexcept>
 
-// Сначала ищем картинки рядом с программой.
-// Если их нет, используем путь, который CMake записал при сборке.
+
 static std::filesystem::path findAssets() {
     std::filesystem::path assetsDirectory = "assets";
 
@@ -22,7 +21,7 @@ static std::filesystem::path findAssets() {
 int main() {
     try {
         // Инициализация генератора — один раз, до создания полей.
-        std::srand(static_cast<unsigned int>(std::time(nullptr)));
+        std::srand(std::time(nullptr));
 
         std::filesystem::path assets = findAssets();
         GameWindow game(assets);

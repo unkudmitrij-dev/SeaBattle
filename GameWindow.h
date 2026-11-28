@@ -1,14 +1,15 @@
 #pragma once
 
-#include "Board.h"
+#include "Game.h"
+#include "HumanPlayer.h"
+#include "ComputerPlayer.h"
 #include "BoardView.h"
-#include "InputTrace.h"
 
 #include <filesystem>
 #include <optional>
 #include <string>
 
-// Владеет окном SFML, двумя полями и двумя отображениями.
+// Владеет игроками, партией и окном; поля принадлежат игрокам.
 // Обрабатывает события, рисует кадры и управляет выбором клетки.
 class GameWindow {
 public:
@@ -19,9 +20,11 @@ public:
 
 private:
     // --- Игровое состояние ---
-    Board playerBoard_;
-    Board enemyBoard_;
+    HumanPlayer human_;
+    ComputerPlayer computer_;
+    Game game_;
     Coordinate selectedCell_;
+    sf::Clock computerShotClock_;
 
     // --- Графика ---
     sf::RenderWindow window_;
@@ -29,24 +32,19 @@ private:
     BoardView playerView_;
     BoardView enemyView_;
 
-    // --- Диагностика ---
-    InputTrace trace_;
-    unsigned long long frameNumber_;
-
     // --- Создание новых флотов и обновление отображений ---
     void reset();
 
     // --- Обработка событий ---
     void processEvents();
-    void handleKey(const sf::Event::KeyPressed& key);
+    void handleKey(const sf::Event::KeyPressed& key); //keypressed - нажатие клавиши
     void handleClick(const sf::Event::MouseButtonPressed& click);
-
-    // --- Выбор клетки с записью перехода ---
-    void setSelection(Coordinate newSelection, const std::string& reason);
 
     // --- Вспомогательное ---
     void draw();
+    void updateComputerTurn();
+    void showShot(const Player& attacker, Coordinate target, const ShotResult& result);
     void showStatus(const std::string& message);
     void updateWindowView();
-    std::string shootSelectedCell();
+    void shootSelectedCell();
 };
