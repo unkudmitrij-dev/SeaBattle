@@ -34,20 +34,22 @@ Coordinate Board::deckAt(Coordinate start, int length, Direction direction) {
     }
     return start;
 }
-bool Board::canPlaceShip(Coordinate start, int length, Direction direction) const {
-    if (!fitsOnBoard(start, length, direction)) {
-        return false;
-    }
-    for (int row = 0; row < BOARD_SIZE; ++row) {
-        for (int col = 0; col < BOARD_SIZE; ++col) {
-            const CellState state = grid_[row][col];
-
+bool Board::hasShots() const {
+    for (const auto& row : grid_) {
+        for (const CellState state : row) {
             if (state == CellState::Miss ||
                 state == CellState::Hit ||
                 state == CellState::Sunk) {
-                return false;
+                return true;
                 }
         }
+    }
+    return false;
+}
+
+bool Board::canPlaceShip(Coordinate start, int length, Direction direction) const {
+    if (!fitsOnBoard(start, length, direction) || hasShots()) {
+        return false;
     }
     for (int i = 0; i < length; ++i) {
         const Coordinate deck = deckAt(start, i, direction);
@@ -75,6 +77,17 @@ bool Board::placeShip(Coordinate start, int length, Direction direction) {
     for (const Coordinate cell : cells) {
         grid_[cell.row][cell.col] = CellState::Ship;
     }
+    return true;
+}
+
+bool Board::removeLastShip() {
+    if (ships_.empty() || hasShots()) {
+        return false;
+    }
+    for (const Coordinate cell : ships_.back().cells()) {
+        grid_[cell.row][cell.col] = CellState::Empty;
+    }
+    ships_.pop_back();
     return true;
 }
 

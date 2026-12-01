@@ -18,8 +18,10 @@ public:
 
     void draw(sf::RenderTarget& target, const Board& board,
               Coordinate hovered, Coordinate selected, bool showAllShips = true);
+    void drawPlacementPreview(sf::RenderTarget& target, const ShipPlacement& placement,
+                              bool allowed) const;
 
-    // Пересоздаёт кэшированный список кораблей. Вызывать после генерации флота.
+    // Пересоздаёт кэшированный список кораблей после изменения флота.
     void updateFleet(const Board& board);
 
 private:
@@ -31,7 +33,9 @@ private:
     const sf::Vector2f cellSize_; // Ширина и высота ромба.
 
     void prepareCellShape();
-    void drawCells(sf::RenderTarget& target, Coordinate hovered, Coordinate selected);
-    void drawShotMarks(sf::RenderTarget& target, const Board& board);
-    void drawShip(sf::RenderTarget& target, const ShipVisual& ship);
+    void drawCells(sf::RenderTarget& target, const Board& board, Coordinate hovered);
+    void drawHitMarks(sf::RenderTarget& target, const Board& board);
+    void drawHitCross(sf::RenderTarget& target, Coordinate cell, float thickness) const;
+    void drawSelection(sf::RenderTarget& target, Coordinate selected) const;
+    void drawShip(sf::RenderTarget& target, const ShipVisual& ship, bool sunk);
 };

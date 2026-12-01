@@ -1,10 +1,18 @@
 #include "BoardView.h"
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
 // Высота точки привязки в долях изображения; порядок соответствует ShipVisualType.
 static constexpr float shipOriginY[] = {0.60f, 0.62f, 0.64f, 0.50f, 0.62f};
-static const sf::Color waterColor(85, 150, 180);
+static constexpr sf::Color waterColor(85, 150, 180);
+static constexpr sf::Color gridColor(180, 220, 235);
+static constexpr sf::Color hoverColor(135, 195, 210);
+static constexpr sf::Color selectionColor(65, 225, 255);
+static constexpr sf::Color missColor(205, 205, 205, 51);
+static constexpr sf::Color hitColor(255, 47, 0);
+static constexpr float hitThickness = 3.f;
+static constexpr sf::Color sunkShipColor(112, 160, 190, 145);
 
 static bool sameCell(Coordinate a, Coordinate b) {
     return a.row == b.row && a.col == b.col;
@@ -26,7 +34,7 @@ void BoardView::prepareCellShape() {
     cell_.setPoint(2, {cellSize_.x / 2.f, cellSize_.y});
     cell_.setPoint(3, {0.f, cellSize_.y / 2.f});
     cell_.setOrigin({cellSize_.x / 2.f, 0.f});
-    cell_.setOutlineColor(sf::Color(180, 220, 235));
+    cell_.setOutlineColor(gridColor);
     cell_.setOutlineThickness(1.f);
 }
 
@@ -50,60 +58,90 @@ Coordinate BoardView::cellAtPosition(sf::Vector2f position) const {
             static_cast<int>(std::floor(dy + dx))};
 }
 
-// На поле противника показываем только полностью потопленные корабли.
-// При потоплении Board помечает каждую палубу, включая начальную, как Sunk.
-static bool shouldShowShip(const Board& board, const ShipVisual& ship, bool showAllShips) {
-    if (showAllShips) {
-        return true;
-    }
-    return board.cellAt(ship.start) == CellState::Sunk;
-}
-
 void BoardView::updateFleet(const Board& board) {
     ships_ = makeFleetVisuals(board);
 }
 
 void BoardView::draw(sf::RenderTarget& target, const Board& board,
                      Coordinate hovered, Coordinate selected, bool showAllShips) {
-    drawCells(target, hovered, selected);
+    drawCells(target, board, hovered);
+    drawHitMarks(target, board);
 
-    // Используем кэшированный список кораблей вместо пересоздания каждый кадр.
-    // Видимость потопленных определяем по актуальному Board.
+    // Board помечает все палубы потопленного корабля, включая начальную.
     for (const ShipVisual& ship : ships_) {
-        if (shouldShowShip(board, ship, showAllShips)) {
-            drawShip(target, ship);
+        const bool sunk = board.cellAt(ship.start) == CellState::Sunk;
+        if (showAllShips || sunk) {
+            drawShip(target, ship, sunk);
         }
     }
 
-    // Отметки рисуем поверх картинок: корабль не должен закрывать попадание.
-    drawShotMarks(target, board);
+    if (selected.IsInside()) {
+        drawSelection(target, selected);
+    }
 }
 
-void BoardView::drawCells(sf::RenderTarget& target, Coordinate hovered,
-                          Coordinate selected) {
+void BoardView::drawPlacementPreview(sf::RenderTarget& target,
+                                     const ShipPlacement& placement, bool allowed) const {
+    sf::ConvexShape highlight = cell_;
+    highlight.setFillColor(allowed ? sf::Color(45, 205, 95, 155)
+                                   : sf::Color(230, 60, 60, 170));
+    highlight.setOutlineColor(allowed ? sf::Color(120, 255, 155)
+                                      : sf::Color(255, 130, 120));
+
+    Coordinate deck = placement.start;
+    for (int i = 0; i < placement.length && deck.IsInside(); ++i) {
+        highlight.setPosition(cellTop(deck));
+        target.draw(highlight);
+        if (placement.direction == Direction::Horizontal) {
+            ++deck.col;
+        } else {
+            ++deck.row;
+        }
+    }
+}
+
+void BoardView::drawCells(sf::RenderTarget& target, const Board& board, Coordinate hovered) {
+    sf::ConvexShape miss = cell_;
+    miss.setFillColor(missColor);
+    miss.setOutlineThickness(0.f);
+
     for (int row = 0; row < BOARD_SIZE; ++row) {
         for (int col = 0; col < BOARD_SIZE; ++col) {
             const Coordinate cell{row, col};
-            cell_.setPosition(cellTop(cell));
-            // Выбор важнее наведения. Иначе курсор скрывал бы выбранный цвет.
-            if (sameCell(cell, selected)) {
-                cell_.setFillColor(sf::Color(210, 180, 100));
-            } else if (sameCell(cell, hovered)) {
-                cell_.setFillColor(sf::Color(135, 195, 210));
-            } else {
-                cell_.setFillColor(waterColor);
-            }
+            const sf::Vector2f top = cellTop(cell);
+            const CellState state = board.cellAt(cell);
+            const bool hoveredWater = sameCell(cell, hovered) &&
+                (state == CellState::Empty || state == CellState::Ship);
+            cell_.setPosition(top);
+            cell_.setFillColor(hoveredWater ? hoverColor : waterColor);
             target.draw(cell_);
+
+            if (state == CellState::Miss) {
+                miss.setPosition(top);
+                target.draw(miss);
+            }
         }
     }
 }
 
-void BoardView::drawShip(sf::RenderTarget& target, const ShipVisual& ship) {
+void BoardView::drawSelection(sf::RenderTarget& target, Coordinate selected) const {
+    sf::ConvexShape outline = cell_;
+    outline.setPosition(cellTop(selected));
+    outline.setFillColor(sf::Color::Transparent);
+    outline.setOutlineColor(selectionColor);
+    outline.setOutlineThickness(-3.0f);
+    target.draw(outline);
+}
+
+void BoardView::drawShip(sf::RenderTarget& target, const ShipVisual& ship, bool sunk) {
     const int type = static_cast<int>(ship.type);
     const sf::Texture& texture = resources_.texture(ship.type, ship.direction);
     const sf::Vector2u size = texture.getSize();
     // Спрайт временный; текстуры принадлежат ShipResources и живут дольше спрайта.
     sf::Sprite sprite(texture);
+    if (sunk) {
+        sprite.setColor(sunkShipColor);
+    }
     sprite.setOrigin({size.x / 2.f, size.y * shipOriginY[type]});
     const float scale = (ship.length * cellSize_.x / 2.f) / size.x;
     sprite.setScale({scale, scale});
@@ -116,47 +154,41 @@ void BoardView::drawShip(sf::RenderTarget& target, const ShipVisual& ship) {
 }
 
 
-void BoardView::drawShotMarks(sf::RenderTarget& target, const Board& board) {
+void BoardView::drawHitMarks(sf::RenderTarget& target, const Board& board) {
     for (int row = 0; row < BOARD_SIZE; ++row) {
         for (int col = 0; col < BOARD_SIZE; ++col) {
-            Coordinate cell = {row, col};
-            CellState state = board.cellAt(cell);
-            sf::Vector2f center = cellCenter(row, col);
-
-            if (state == CellState::Miss) {
-                // Светлая точка в центре клетки — промах.
-                sf::CircleShape dot(4.f);
-                dot.setOrigin({4.f, 4.f});
-                dot.setPosition(center);
-                dot.setFillColor(sf::Color(235, 245, 250));
-                dot.setOutlineColor(sf::Color(35, 75, 95));
-                dot.setOutlineThickness(1.f);
-                target.draw(dot);
-            } else if (state == CellState::Hit || state == CellState::Sunk) {
-                sf::Color markColor(255, 90, 70);
-
-                if (state == CellState::Sunk) {
-                    markColor = sf::Color(255, 185, 70);
-                    // Board сам помечает ВСЕ палубы потопленного корабля как Sunk.
-                    // Копируем ромб, чтобы не менять настройки обычной сетки.
-                    sf::ConvexShape sunkCell = cell_;
-                    sunkCell.setPosition(cellTop(cell));
-                    sunkCell.setFillColor(sf::Color(255, 140, 40, 65));
-                    sunkCell.setOutlineColor(markColor);
-                    sunkCell.setOutlineThickness(2.f);
-                    target.draw(sunkCell);
-                }
-
-                // Две повёрнутые полоски образуют крестик.
-                sf::RectangleShape line({16.f, 3.f});
-                line.setOrigin({8.f, 1.5f});
-                line.setPosition(center);
-                line.setFillColor(markColor);
-                line.setRotation(sf::degrees(45.f));
-                target.draw(line);
-                line.setRotation(sf::degrees(-45.f));
-                target.draw(line);
+            const Coordinate cell{row, col};
+            if (board.cellAt(cell) == CellState::Hit) {
+                drawHitCross(target, cell, hitThickness);
             }
         }
     }
+}
+
+void BoardView::drawHitCross(sf::RenderTarget& target, Coordinate cell, float thickness) const {
+    const sf::Vector2f left = cell_.getPoint(3);
+    const sf::Vector2f right = cell_.getPoint(1);
+    const sf::Vector2f center = cellTop(cell) - cell_.getOrigin() + (left + right) / 2.f;
+    const sf::Vector2f horizontal = (right - left) / 2.f;
+    const sf::Vector2f vertical = (cell_.getPoint(2) - cell_.getPoint(0)) / 2.f;
+
+    const auto drawStrip = [&](sf::Vector2f axis, sf::Vector2f across) {
+        // Плечи полосы лежат на сторонах ромба, а концы сходятся к вершинам.
+        const float fraction = std::min(thickness / (2.f * across.length()), 1.f);
+        const sf::Vector2f offset = across * fraction;
+        const sf::Vector2f shoulder = axis * (1.f - fraction);
+        const sf::Vertex strip[] = {
+            {center, hitColor},
+            {center - axis, hitColor},
+            {center - shoulder - offset, hitColor},
+            {center + shoulder - offset, hitColor},
+            {center + axis, hitColor},
+            {center + shoulder + offset, hitColor},
+            {center - shoulder + offset, hitColor},
+            {center - axis, hitColor}
+        };
+        target.draw(strip, 8, sf::PrimitiveType::TriangleFan);
+    };
+    drawStrip(horizontal, vertical);
+    drawStrip(vertical, horizontal);
 }

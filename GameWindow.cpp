@@ -8,12 +8,12 @@
 // srand() уже вызван в main() до создания GameWindow.
 // -----------------------------------------------------------------
 GameWindow::GameWindow(const std::filesystem::path& assets)
-    : human_(FleetPlacement::generateRandomBoard()),
-      computer_(FleetPlacement::generateRandomBoard()),
+    : human_(Board{}),
+      computer_(Board{}),
       game_(human_, computer_),
       selectedCell_({-1, -1}),
       window_(sf::VideoMode({1280, 720}),
-              "Sea Battle - 10 ships | R: new fleet",
+              "Sea Battle",
               sf::Style::Default, sf::State::Windowed,
               []() { sf::ContextSettings s; s.antiAliasingLevel = 4; return s; }()),
       shipResources_(assets),
@@ -23,12 +23,9 @@ GameWindow::GameWindow(const std::filesystem::path& assets)
     updateWindowView();
     window_.setFramerateLimit(60);
     window_.setKeyRepeatEnabled(false);
+    mousePixel_ = sf::Mouse::getPosition(window_);
 
-    // Начальное кэширование списков кораблей.
-    playerView_.updateFleet(human_.board());
-    enemyView_.updateFleet(computer_.board());
-
-    showStatus("Select a cell on the RIGHT");
+    updatePlacementView();
 }
 
 // -----------------------------------------------------------------
@@ -41,7 +38,9 @@ void GameWindow::run() {
         if (!window_.isOpen()) {
             break;
         }
-        updateComputerTurn();
+        if (mode_ == Mode::Battle) {
+            updateComputerTurn();
+        }
         draw();
     }
 }
@@ -60,8 +59,13 @@ void GameWindow::processEvents() {
             updateWindowView();
         }
 
-        const sf::Event::KeyPressed* key =
-            event->getIf<sf::Event::KeyPressed>();
+        if (const auto* move = event->getIf<sf::Event::MouseMoved>()) {
+            mousePixel_ = move->position;
+        } else if (event->is<sf::Event::MouseLeft>()) {
+            mousePixel_.reset();
+        }
+
+        const sf::Event::KeyPressed* key = event->getIf<sf::Event::KeyPressed>();
         if (key != nullptr) {
             handleKey(*key);
         }
@@ -78,10 +82,54 @@ void GameWindow::processEvents() {
 // Обработка клавиши.
 // -----------------------------------------------------------------
 void GameWindow::handleKey(const sf::Event::KeyPressed& key) {
-    if (key.scancode == sf::Keyboard::Scancode::R) {
-        reset();
-    } else if (key.scancode == sf::Keyboard::Scancode::Space) {
+    using Key = sf::Keyboard::Scancode;
+    if (mode_ == Mode::Placement) {
+        handlePlacementKey(key.scancode);
+    } else if (key.scancode == Key::R) {
+        beginPlacement();
+    } else if (key.scancode == Key::Space) {
         shootSelectedCell();
+    }
+}
+
+void GameWindow::handlePlacementKey(sf::Keyboard::Scancode key) {
+    using Key = sf::Keyboard::Scancode;
+    switch (key) {
+        case Key::Q:
+            placementDirection_ = placementDirection_ == Direction::Horizontal
+                ? Direction::Vertical : Direction::Horizontal;
+            break;
+        case Key::Backspace:
+            if (human_.board().removeLastShip()) {
+                updatePlacementView();
+            }
+            break;
+        case Key::R:
+            human_.board() = FleetPlacement::generateRandomBoard();
+            updatePlacementView();
+            break;
+        case Key::Enter:
+            startBattle();
+            break;
+        default:
+            break;
+    }
+}
+
+std::optional<ShipPlacement> GameWindow::placementAt(sf::Vector2f position) const {
+    const auto count = human_.board().ships().size();
+    const Coordinate start = playerView_.cellAtPosition(position);
+    if (!start.IsInside() || count == FleetPlacement::standardLengths.size()) {
+        return std::nullopt;
+    }
+    return ShipPlacement{start, FleetPlacement::standardLengths[count], placementDirection_};
+}
+
+void GameWindow::placeShipAt(sf::Vector2f position) {
+    const auto placement = placementAt(position);
+    if (placement &&
+        human_.board().placeShip(placement->start, placement->length, placement->direction)) {
+        updatePlacementView();
     }
 }
 
@@ -89,12 +137,21 @@ void GameWindow::handleKey(const sf::Event::KeyPressed& key) {
 // Обработка клика мыши.
 // -----------------------------------------------------------------
 void GameWindow::handleClick(const sf::Event::MouseButtonPressed& click) {
+    mousePixel_ = click.position;
     if (click.button != sf::Mouse::Button::Left) {
         return;
     }
 
-    sf::Vector2f position = window_.mapPixelToCoords(click.position);
-    Coordinate clickedCell = enemyView_.cellAtPosition(position);
+    const sf::Vector2f position = window_.mapPixelToCoords(click.position);
+    if (mode_ == Mode::Placement) {
+        placeShipAt(position);
+    } else {
+        selectTargetAt(position);
+    }
+}
+
+void GameWindow::selectTargetAt(sf::Vector2f position) {
+    const Coordinate clickedCell = enemyView_.cellAtPosition(position);
 
     if (clickedCell.IsInside()) {
         // Повторный клик по выбранной клетке снимает выбор.
@@ -113,36 +170,74 @@ void GameWindow::handleClick(const sf::Event::MouseButtonPressed& click) {
 }
 
 // -----------------------------------------------------------------
-// Создание новых флотов и обновление кэшированных списков.
+// Начало расстановки и переход к бою.
 // -----------------------------------------------------------------
-void GameWindow::reset() {
-    game_.reset(FleetPlacement::generateRandomBoard(),
-                FleetPlacement::generateRandomBoard());
-    computerShotClock_.restart();
-
-    playerView_.updateFleet(human_.board());
-    enemyView_.updateFleet(computer_.board());
-
+void GameWindow::beginPlacement() {
+    mode_ = Mode::Placement;
+    placementDirection_ = Direction::Horizontal;
     selectedCell_ = {-1, -1};
-    showStatus("New fleets. Select a cell on the RIGHT");
+    game_.reset(Board{}, Board{});
+    enemyView_.updateFleet(computer_.board());
+    updatePlacementView();
+}
+
+void GameWindow::startBattle() {
+    // Ручная и случайная расстановки используют один порядок длин.
+    if (human_.board().ships().size() != FleetPlacement::standardLengths.size()) {
+        return;
+    }
+
+    game_.reset(human_.board(), FleetPlacement::generateRandomBoard());
+    enemyView_.updateFleet(computer_.board());
+    selectedCell_ = {-1, -1};
+    computerShotClock_.restart();
+    mode_ = Mode::Battle;
+    showStatus("Select a cell on the RIGHT");
+}
+
+void GameWindow::updatePlacementView() {
+    const Board& board = human_.board();
+    playerView_.updateFleet(board);
+
+    const auto count = board.ships().size();
+    const auto total = FleetPlacement::standardLengths.size();
+    std::string title = "Sea Battle | ";
+    if (count == total) {
+        title += "Флот готов · Enter — начать бой";
+    } else {
+        constexpr const char* shipNames[] = {
+            "однопалубный", "двухпалубный", "трёхпалубный", "четырёхпалубный"
+        };
+        title += "Поставь ";
+        title += shipNames[FleetPlacement::standardLengths[count] - 1];
+        title += " · " + std::to_string(count) + "/" + std::to_string(total);
+        title += " | Q — повернуть";
+    }
+    title += " | Backspace — отменить | R — случайный флот";
+    window_.setTitle(sf::String::fromUtf8(title.begin(), title.end()));
 }
 
 // -----------------------------------------------------------------
 // Наведение и рисование одного кадра.
 // -----------------------------------------------------------------
 void GameWindow::draw() {
-    sf::Vector2i mousePixel = sf::Mouse::getPosition(window_);
-    sf::Vector2f mousePosition = window_.mapPixelToCoords(mousePixel);
-    Coordinate hoveredCell = enemyView_.cellAtPosition(mousePosition);
-
     window_.clear(sf::Color(70, 125, 155));
 
     const Board& playerBoard = human_.board();
     const Board& enemyBoard = computer_.board();
 
-    // Своё поле: корабли видны всегда, выбор невозможен.
-    playerView_.draw(window_, playerBoard, {-1, -1}, {-1, -1}, true);
-    // Поле противника: видны отметки и потопленные корабли.
+    constexpr Coordinate noCell{-1, -1};
+    playerView_.draw(window_, playerBoard, noCell, noCell);
+    Coordinate hoveredCell = noCell;
+    if (mousePixel_) {
+        const sf::Vector2f mousePosition = window_.mapPixelToCoords(*mousePixel_);
+        if (mode_ == Mode::Battle) {
+            hoveredCell = enemyView_.cellAtPosition(mousePosition);
+        } else if (const auto placement = placementAt(mousePosition)) {
+            playerView_.drawPlacementPreview(window_, *placement, playerBoard.canPlaceShip(
+                placement->start, placement->length, placement->direction));
+        }
+    }
     enemyView_.draw(window_, enemyBoard, hoveredCell, selectedCell_, false);
 
     window_.display();
@@ -183,7 +278,8 @@ void GameWindow::updateComputerTurn() {
     showShot(computer_, target, result);
 }
 
-void GameWindow::showShot(const Player& attacker, Coordinate target,
+void GameWindow::showShot(const Player& attacker,
+                          Coordinate target,
                           const ShotResult& result) {
     std::string message = &attacker == &human_ ? "You: " : "Computer: ";
     message += static_cast<char>('A' + target.col);

@@ -34,14 +34,12 @@ bool FleetPlacement::hasStandartComposition(const std::vector<ShipPlacement>& fl
 }
 
 Board FleetPlacement::generateRandomBoard() {
-    const int lengths[10] = {4, 3, 3, 2, 2, 2, 1, 1, 1, 1};
-
     for (int restart = 0; restart < 20; ++restart) {
         Board board;
-        int shipIndex = 0;
+        std::size_t shipIndex = 0;
 
         for (int attempt = 0;
-             attempt < 1000 && shipIndex < 10;
+             attempt < 1000 && shipIndex < standardLengths.size();
              ++attempt) {
 
             const Coordinate start{
@@ -55,12 +53,12 @@ Board FleetPlacement::generateRandomBoard() {
                 direction = Direction::Vertical;
             }
 
-            if (board.placeShip(start, lengths[shipIndex], direction)) {
+            if (board.placeShip(start, standardLengths[shipIndex], direction)) {
                 ++shipIndex;
             }
              }
 
-        if (shipIndex == 10) {
+        if (shipIndex == standardLengths.size()) {
             return board;
         }
     }
