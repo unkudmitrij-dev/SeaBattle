@@ -108,6 +108,15 @@ void GameWindow::handlePlacementKey(sf::Keyboard::Scancode key) {
             human_.board() = FleetPlacement::generateRandomBoard();
             updatePlacementView();
             break;
+        case Key::L:
+            try {
+                human_.board() = FleetPlacement::loadFromFile("fleet.txt");
+            } catch (const std::exception& error) {
+                showStatus(error.what());
+                return;
+            }
+            updatePlacementView();
+            break;
         case Key::Enter:
             startBattle();
             break;
@@ -201,7 +210,7 @@ void GameWindow::updatePlacementView() {
 
     const auto count = board.ships().size();
     const auto total = FleetPlacement::standardLengths.size();
-    std::string title = "Sea Battle | ";
+    std::string title;
     if (count == total) {
         title += "Флот готов · Enter — начать бой";
     } else {
@@ -214,7 +223,7 @@ void GameWindow::updatePlacementView() {
         title += " | Q — повернуть";
     }
     title += " | Backspace — отменить | R — случайный флот";
-    window_.setTitle(sf::String::fromUtf8(title.begin(), title.end()));
+    showStatus(title);
 }
 
 // -----------------------------------------------------------------
@@ -238,7 +247,7 @@ void GameWindow::draw() {
                 placement->start, placement->length, placement->direction));
         }
     }
-    enemyView_.draw(window_, enemyBoard, hoveredCell, selectedCell_, false);
+    enemyView_.draw(window_, enemyBoard, hoveredCell, selectedCell_, game_.winner() == &computer_);
 
     window_.display();
 }
@@ -299,6 +308,11 @@ void GameWindow::showShot(const Player& attacker,
 }
 
 void GameWindow::showStatus(const std::string& message) {
+    if (mode_ == Mode::Placement) {
+        const std::string title = "Sea Battle | L — загрузить расстановку | " + message;
+        window_.setTitle(sf::String::fromUtf8(title.begin(), title.end()));
+        return;
+    }
     std::string turn;
     if (game_.winner() != nullptr) {
         turn = game_.winner() == &human_ ? "YOU WIN" : "COMPUTER WINS";

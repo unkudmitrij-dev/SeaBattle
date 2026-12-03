@@ -133,6 +133,66 @@ void botKnowledgeAndReset() {
     }
 }
 
+void botSearchesForSingleDecks() {
+    ComputerPlayer bot(Board{});
+    const ShipPlacement fleet[] = {
+        {{0, 0}, 4, Direction::Horizontal}, {{0, 6}, 3, Direction::Horizontal},
+        {{2, 0}, 3, Direction::Horizontal}, {{2, 5}, 2, Direction::Horizontal},
+        {{4, 0}, 2, Direction::Horizontal}, {{4, 4}, 2, Direction::Horizontal}
+    };
+    Board opponent;
+    for (const auto& ship : fleet) {
+        require(opponent.placeShip(ship.start, ship.length, ship.direction), "Place test ship");
+    }
+
+    // У двух оставшихся клеток одинаковый вес. Ставим нечётную на выбранный rand() индекс.
+    constexpr unsigned seed = 1701;
+    std::srand(seed);
+    const int evenColumn = std::rand() % 2 == 0 ? 2 : 0;
+    require(opponent.placeShip({8, 1}, 1, Direction::Horizontal), "Place test patrol");
+    for (int row = 0; row < BOARD_SIZE; ++row) {
+        for (int col = 0; col < BOARD_SIZE; ++col) {
+            if (row != 8 || (col != 1 && col != evenColumn)) {
+                const Coordinate cell{row, col};
+                bot.onShotResult(cell, opponent.recieveShot(cell));
+            }
+        }
+    }
+    std::srand(seed);
+    const Coordinate target = bot.chooseShot();
+    require(target.row == 8 && target.col == 1, "Single-deck search must include odd cells");
+}
+
+void botFinishesAfterMiss() {
+    const Coordinate axes[] = {{0, 1}, {1, 0}};
+    for (const Coordinate axis : axes) {
+        ComputerPlayer bot(Board{});
+        const Coordinate first{4, 4};
+        bot.onShotResult(first, {ShotOutcome::Hit, {}});
+        bot.onShotResult({first.row - axis.col, first.col - axis.row}, {ShotOutcome::Miss, {}});
+        bot.onShotResult({first.row + axis.col, first.col + axis.row}, {ShotOutcome::Miss, {}});
+
+        const Coordinate second = bot.chooseShot();
+        const Coordinate step{second.row - first.row, second.col - first.col};
+        require(std::abs(step.row) == axis.row && std::abs(step.col) == axis.col,
+                "First hit must be followed by an available orthogonal neighbor");
+        bot.onShotResult(second, {ShotOutcome::Hit, {}});
+
+        const Coordinate before{first.row - step.row, first.col - step.col};
+        const Coordinate after{second.row + step.row, second.col + step.col};
+        const Coordinate missed = bot.chooseShot();
+        const bool missedBefore = missed.row == before.row && missed.col == before.col;
+        require(missedBefore || (missed.row == after.row && missed.col == after.col),
+                "Two hits must restrict targets to the ends of the ship");
+        bot.onShotResult(missed, {ShotOutcome::Miss, {}});
+
+        const Coordinate otherEnd = missedBefore ? after : before;
+        const Coordinate next = bot.chooseShot();
+        require(next.row == otherEnd.row && next.col == otherEnd.col,
+                "Miss at one end must leave the other end as the next target");
+    }
+}
+
 void computerVictory() {
     Board single;
     require(single.placeShip({0, 0}, 1, Direction::Horizontal), "Place single ship");
@@ -150,6 +210,8 @@ int main() {
         std::srand(1701);
         turnsAndSharedBoards();
         botKnowledgeAndReset();
+        botSearchesForSingleDecks();
+        botFinishesAfterMiss();
         computerVictory();
         std::cout << "PASS: shared boards, turn rules, rejected actions, winners, reset and bot knowledge\n";
     } catch (const std::exception& error) {

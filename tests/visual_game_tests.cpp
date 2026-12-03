@@ -40,7 +40,7 @@ bool hasColorNear(const sf::Image& image, sf::Vector2f point, sf::Color color) {
 
 void checkThreeDeckShip(sf::RenderTexture& target, ShipResources& resources,
                         Direction direction) {
-    constexpr sf::Color yellow(255, 255, 100);
+    constexpr sf::Color hitColor(255, 47, 0);
     constexpr sf::Vector2f cellSize{60, 36};
     BoardView view(resources, {350, 80}, cellSize);
     Board board;
@@ -60,17 +60,17 @@ void checkThreeDeckShip(sf::RenderTexture& target, ShipResources& resources,
             const auto center = view.cellCenter(start.row + deck * step.row,
                                                 start.col + deck * step.col);
             const bool hit = deck <= shot && shot < 2;
-            require(hasColorNear(enemy, center, yellow) == hit, "Wrong enemy hit count");
+            require(hasColorNear(enemy, center, hitColor) == hit, "Wrong enemy hit count");
             if (!hit) {
-                require(!hasColorNear(own, center, yellow), "Unexpected hit on own deck");
+                require(!hasColorNear(own, center, hitColor), "Unexpected hit on own deck");
             }
             if (hit) {
                 const float dx = cellSize.x / 2.f - 3.f;
                 const float dy = cellSize.y / 2.f - 3.f;
-                require(hasColorNear(enemy, center + sf::Vector2f{dx, 0}, yellow) &&
-                        hasColorNear(enemy, center - sf::Vector2f{dx, 0}, yellow) &&
-                        hasColorNear(enemy, center + sf::Vector2f{0, dy}, yellow) &&
-                        hasColorNear(enemy, center - sf::Vector2f{0, dy}, yellow),
+                require(hasColorNear(enemy, center + sf::Vector2f{dx, 0}, hitColor) &&
+                        hasColorNear(enemy, center - sf::Vector2f{dx, 0}, hitColor) &&
+                        hasColorNear(enemy, center + sf::Vector2f{0, dy}, hitColor) &&
+                        hasColorNear(enemy, center - sf::Vector2f{0, dy}, hitColor),
                         "Hit must span both axes of the diamond");
             }
         }
@@ -84,14 +84,14 @@ void checkThreeDeckShip(sf::RenderTexture& target, ShipResources& resources,
                 for (int dx = -31; dx <= 31; ++dx) {
                     const auto p = sf::Vector2u(pixel + sf::Vector2i{dx, dy});
                     const auto enemyColor = enemy.getPixel(p);
-                    if (enemyColor == yellow) {
+                    if (enemyColor == hitColor) {
                         require(std::abs(dx + 0.5f) / 30.f + std::abs(dy + 0.5f) / 18.f <= 1.f,
                                 "Hit cross extends outside the diamond");
                         shipCoversCross |= std::abs(dx) <= 2 && std::abs(dy) <= 2 &&
                             afloat.getPixel(p) != hidden.getPixel(p) &&
                             own.getPixel(p) == afloat.getPixel(p);
-                        leftTipVisible |= dx < -20 && own.getPixel(p) == yellow;
-                        rightTipVisible |= dx > 20 && own.getPixel(p) == yellow;
+                        leftTipVisible |= dx < -20 && own.getPixel(p) == hitColor;
+                        rightTipVisible |= dx > 20 && own.getPixel(p) == hitColor;
                     } else {
                         require(enemyColor == hidden.getPixel(p), "Hit must leave water unchanged");
                         require(own.getPixel(p) == afloat.getPixel(p),

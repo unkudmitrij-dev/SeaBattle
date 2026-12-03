@@ -81,6 +81,9 @@ add_custom_command(TARGET SeaBattleVisual POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/assets"
         "$<TARGET_FILE_DIR:SeaBattleVisual>/assets"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/fleet.txt"
+        "$<TARGET_FILE_DIR:SeaBattleVisual>/fleet.txt"
         VERBATIM)
 
 if(BUILD_TESTING)

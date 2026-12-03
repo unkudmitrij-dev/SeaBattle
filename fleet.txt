@@ -1,0 +1,10 @@
+A1 H 4
+A3 H 3
+F1 V 3
+E5 H 2
+H5 H 2
+A6 V 2
+C6 H 1
+C8 H 1
+F8 H 1
+J8 H 1

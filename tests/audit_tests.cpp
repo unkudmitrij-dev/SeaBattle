@@ -400,6 +400,8 @@ void botUnique() {
     std::set<int> seen;
     for (int i = 0; i < 100; ++i) {
         auto c = bot.chooseShot(); CHECK(c.IsInside()); CHECK(seen.insert(key(c)).second);
+        if (i < 50) CHECK((c.row + c.col) % 2 == 0);
+        if (i == 0) CHECK(c.row >= 3 && c.row <= 6 && c.col >= 3 && c.col <= 6);
     }
     CHECK(seen.size() == 100);
     throws<std::runtime_error>([&] { bot.chooseShot(); });
