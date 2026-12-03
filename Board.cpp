@@ -5,17 +5,17 @@ const std::vector<Ship>& Board::ships() const {
     return ships_;
 }
 
-bool Board::fitsOnBoard(Coordinate start, int lengh, Direction direction) const {
-    if (!start.IsInside() || lengh < 1 || lengh > 4) {
+bool Board::fitsOnBoard(Coordinate start, int length, Direction direction) const {
+    if (!start.IsInside() || length < 1 || length > 4) {
         return false;
     }
     Coordinate end(start);
 
     if (direction == Direction::Horizontal) {
-        end.col += lengh - 1;
+        end.col += length - 1;
     }
     else {
-        end.row += lengh - 1;
+        end.row += length - 1;
     }
     return end.IsInside();
 }
@@ -25,12 +25,12 @@ CellState Board::cellAt(Coordinate cell) const {
     }
     return grid_[cell.row][cell.col];
 }
-Coordinate Board::deckAt(Coordinate start, int length, Direction direction) {
+Coordinate Board::deckAt(Coordinate start, int offset, Direction direction) {
     if (direction == Direction::Horizontal) {
-        start.col += length;
+        start.col += offset;
     }
     else {
-        start.row += length;
+        start.row += offset;
     }
     return start;
 }
@@ -91,7 +91,7 @@ bool Board::removeLastShip() {
     return true;
 }
 
-ShotResult Board::recieveShot(Coordinate target) {
+ShotResult Board::receiveShot(Coordinate target) {
     const CellState state = cellAt(target);
     if (state == CellState::Miss ||
         state == CellState::Hit ||

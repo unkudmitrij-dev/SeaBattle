@@ -154,7 +154,7 @@ void botSearchesForSingleDecks() {
         for (int col = 0; col < BOARD_SIZE; ++col) {
             if (row != 8 || (col != 1 && col != evenColumn)) {
                 const Coordinate cell{row, col};
-                bot.onShotResult(cell, opponent.recieveShot(cell));
+                bot.onShotResult(cell, opponent.receiveShot(cell));
             }
         }
     }

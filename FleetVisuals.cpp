@@ -1,12 +1,13 @@
 #include "FleetVisuals.h"
 #include <stdexcept>
+#include <utility>
 
 Coordinate ShipVisual::lastCell() const {
-    Coordinate last = start;
-    if (direction == Direction::Horizontal) {
-        last.col += length - 1;
+    Coordinate last = placement.start;
+    if (placement.direction == Direction::Horizontal) {
+        last.col += placement.length - 1;
     } else {
-        last.row += length - 1;
+        last.row += placement.length - 1;
     }
     return last;
 }
@@ -37,24 +38,26 @@ static bool isBehind(const ShipVisual& first, const ShipVisual& second) {
     Coordinate firstEnd = first.lastCell();
     Coordinate secondEnd = second.lastCell();
 
-    int firstLeft = first.start.col - firstEnd.row - 1;
-    int firstRight = firstEnd.col + 1 - first.start.row;
-    int secondLeft = second.start.col - secondEnd.row - 1;
-    int secondRight = secondEnd.col + 1 - second.start.row;
+    const Coordinate firstStart = first.placement.start;
+    const Coordinate secondStart = second.placement.start;
+    int firstLeft = firstStart.col - firstEnd.row - 1;
+    int firstRight = firstEnd.col + 1 - firstStart.row;
+    int secondLeft = secondStart.col - secondEnd.row - 1;
+    int secondRight = secondEnd.col + 1 - secondStart.row;
 
     if (firstRight <= secondLeft || secondRight <= firstLeft) {
         return false;
     }
 
-    bool firstAbove = firstEnd.row < second.start.row;
-    bool firstToLeft = firstEnd.col < second.start.col;
+    bool firstAbove = firstEnd.row < secondStart.row;
+    bool firstToLeft = firstEnd.col < secondStart.col;
     return firstAbove || firstToLeft;
 }
 
 // Меньшая сумма координат означает, что центр ближе к верху экрана.
 static int depth(const ShipVisual& ship) {
     Coordinate end = ship.lastCell();
-    return ship.start.row + ship.start.col + end.row + end.col;
+    return ship.placement.start.row + ship.placement.start.col + end.row + end.col;
 }
 
 static std::vector<ShipVisual> arrangeDrawingOrder(const std::vector<ShipVisual>& ships) {
@@ -74,25 +77,18 @@ static std::vector<ShipVisual> arrangeDrawingOrder(const std::vector<ShipVisual>
     std::vector<ShipVisual> orderedShips;
     for (int step = 0; step < count; ++step) {
         int nextShip = -1;
+        std::pair<bool, int> bestRank{};
         for (int index = 0; index < count; ++index) {
-            if (alreadyAdded[index] || shipsBefore[index] != 0) {
+            if (alreadyAdded[index]) {
                 continue;
             }
-            if (nextShip == -1 || depth(ships[index]) < depth(ships[nextShip])) {
+            const bool hasPredecessors = shipsBefore[index] != 0;
+            // Сравниваем сначала наличие предшественников (false раньше true), затем глубину.
+            const auto rank = std::pair{hasPredecessors, depth(ships[index])};
+            // При равном ранге сохраняем первый корабль в исходном порядке.
+            if (nextShip == -1 || rank < bestRank) {
                 nextShip = index;
-            }
-        }
-
-        // Если требования к порядку противоречат друг другу,
-        // выбираем самый дальний из оставшихся: ни один корабль не пропадёт.
-        if (nextShip == -1) {
-            for (int index = 0; index < count; ++index) {
-                if (alreadyAdded[index]) {
-                    continue;
-                }
-                if (nextShip == -1 || depth(ships[index]) < depth(ships[nextShip])) {
-                    nextShip = index;
-                }
+                bestRank = rank;
             }
         }
 
@@ -119,18 +115,11 @@ std::vector<ShipVisual> makeFleetVisuals(const Board& board) {
             continue;
         }
 
-        ShipVisual visual;
-        visual.start = cells.front();
-        visual.length = ship.length();
-        visual.type = chooseAppearance(ship.length(), submarineAssigned);
-
         // У однопалубного корабля начало и конец совпадают: используем SE.
-        if (cells.front().row == cells.back().row) {
-            visual.direction = Direction::Horizontal;
-        } else {
-            visual.direction = Direction::Vertical;
-        }
-        visuals.push_back(visual);
+        const Direction direction = cells.front().row == cells.back().row
+            ? Direction::Horizontal : Direction::Vertical;
+        const ShipPlacement placement{cells.front(), ship.length(), direction};
+        visuals.push_back({placement, chooseAppearance(placement.length, submarineAssigned)});
     }
 
     // Назначаем подлодку до сортировки, чтобы её тип не менялся от порядка рисования.

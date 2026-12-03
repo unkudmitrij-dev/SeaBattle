@@ -6,7 +6,7 @@
 #include <sstream>
 #include <stdexcept>
 
-bool FleetPlacement::hasStandartComposition(const std::vector<ShipPlacement>& fleet) {
+bool FleetPlacement::hasStandardComposition(const std::vector<ShipPlacement>& fleet) {
     int oneDeckCount = 0;
     int twoDeckCount = 0;
     int threeDeckCount = 0;
@@ -110,7 +110,7 @@ Board FleetPlacement::loadFromFile(const std::string& filename) {
             throw std::invalid_argument("Проверьте длину, границы, пересечения и касания кораблей.");
         }
     }
-    if (!hasStandartComposition(fleet)) {
+    if (!hasStandardComposition(fleet)) {
         throw std::invalid_argument("Нужен флот из 1 × 4, 2 × 3, 3 × 2 и 4 × 1 палуб.");
     }
     return board;

@@ -53,7 +53,7 @@ void checkThreeDeckShip(sf::RenderTexture& target, ShipResources& resources,
     const auto afloat = render(target, view, board, true);
 
     for (int shot = 0; shot < 3; ++shot) {
-        board.recieveShot({start.row + shot * step.row, start.col + shot * step.col});
+        board.receiveShot({start.row + shot * step.row, start.col + shot * step.col});
         const auto enemy = render(target, view, board, false);
         const auto own = render(target, view, board, true);
         for (int deck = 0; deck < 3; ++deck) {
@@ -120,7 +120,7 @@ void checkSelectedMiss(sf::RenderTexture& target, ShipResources& resources) {
     const sf::Vector2f center = view.cellCenter(cell.row, cell.col);
     const auto centerPixel = sf::Vector2u(center);
     const auto water = render(target, view, board, false).getPixel(centerPixel);
-    board.recieveShot(cell);
+    board.receiveShot(cell);
 
     const auto miss = render(target, view, board, false);
     const auto selected = render(target, view, board, false, cell, cell);

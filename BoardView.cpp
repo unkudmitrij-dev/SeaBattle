@@ -69,7 +69,7 @@ void BoardView::draw(sf::RenderTarget& target, const Board& board,
 
     // Board помечает все палубы потопленного корабля, включая начальную.
     for (const ShipVisual& ship : ships_) {
-        const bool sunk = board.cellAt(ship.start) == CellState::Sunk;
+        const bool sunk = board.cellAt(ship.placement.start) == CellState::Sunk;
         if (showAllShips || sunk) {
             drawShip(target, ship, sunk);
         }
@@ -135,7 +135,8 @@ void BoardView::drawSelection(sf::RenderTarget& target, Coordinate selected) con
 
 void BoardView::drawShip(sf::RenderTarget& target, const ShipVisual& ship, bool sunk) {
     const int type = static_cast<int>(ship.type);
-    const sf::Texture& texture = resources_.texture(ship.type, ship.direction);
+    const ShipPlacement& placement = ship.placement;
+    const sf::Texture& texture = resources_.texture(ship.type, placement.direction);
     const sf::Vector2u size = texture.getSize();
     // Спрайт временный; текстуры принадлежат ShipResources и живут дольше спрайта.
     sf::Sprite sprite(texture);
@@ -143,12 +144,12 @@ void BoardView::drawShip(sf::RenderTarget& target, const ShipVisual& ship, bool 
         sprite.setColor(sunkShipColor);
     }
     sprite.setOrigin({size.x / 2.f, size.y * shipOriginY[type]});
-    const float scale = (ship.length * cellSize_.x / 2.f) / size.x;
+    const float scale = (placement.length * cellSize_.x / 2.f) / size.x;
     sprite.setScale({scale, scale});
     // Середина корабля через ShipVisual::lastCell().
     const Coordinate end = ship.lastCell();
-    const float row = (ship.start.row + end.row) / 2.f;
-    const float col = (ship.start.col + end.col) / 2.f;
+    const float row = (placement.start.row + end.row) / 2.f;
+    const float col = (placement.start.col + end.col) / 2.f;
     sprite.setPosition(cellCenter(row, col));
     target.draw(sprite);
 }
@@ -166,29 +167,23 @@ void BoardView::drawHitMarks(sf::RenderTarget& target, const Board& board) {
 }
 
 void BoardView::drawHitCross(sf::RenderTarget& target, Coordinate cell, float thickness) const {
-    const sf::Vector2f left = cell_.getPoint(3);
-    const sf::Vector2f right = cell_.getPoint(1);
-    const sf::Vector2f center = cellTop(cell) - cell_.getOrigin() + (left + right) / 2.f;
-    const sf::Vector2f horizontal = (right - left) / 2.f;
-    const sf::Vector2f vertical = (cell_.getPoint(2) - cell_.getPoint(0)) / 2.f;
+    const sf::Vector2f center = cellTop(cell) + sf::Vector2f{0.f, cellSize_.y / 2.f};
+    const float horizontalThickness = std::min(thickness, cellSize_.y);
+    const float verticalThickness = std::min(thickness, cellSize_.x);
 
-    const auto drawStrip = [&](sf::Vector2f axis, sf::Vector2f across) {
-        // Плечи полосы лежат на сторонах ромба, а концы сходятся к вершинам.
-        const float fraction = std::min(thickness / (2.f * across.length()), 1.f);
-        const sf::Vector2f offset = across * fraction;
-        const sf::Vector2f shoulder = axis * (1.f - fraction);
-        const sf::Vertex strip[] = {
-            {center, hitColor},
-            {center - axis, hitColor},
-            {center - shoulder - offset, hitColor},
-            {center + shoulder - offset, hitColor},
-            {center + axis, hitColor},
-            {center + shoulder + offset, hitColor},
-            {center - shoulder + offset, hitColor},
-            {center - axis, hitColor}
-        };
-        target.draw(strip, 8, sf::PrimitiveType::TriangleFan);
-    };
-    drawStrip(horizontal, vertical);
-    drawStrip(vertical, horizontal);
+    // Укорачиваем полосы так, чтобы их углы помещались в ромб.
+    const float horizontalLength = cellSize_.x * (1.f - horizontalThickness / cellSize_.y);
+    const float verticalLength = cellSize_.y * (1.f - verticalThickness / cellSize_.x);
+
+    sf::RectangleShape horizontal({horizontalLength, horizontalThickness});
+    horizontal.setOrigin(horizontal.getSize() / 2.f);
+    horizontal.setPosition(center);
+    horizontal.setFillColor(hitColor);
+    target.draw(horizontal);
+
+    sf::RectangleShape vertical({verticalThickness, verticalLength});
+    vertical.setOrigin(vertical.getSize() / 2.f);
+    vertical.setPosition(center);
+    vertical.setFillColor(hitColor);
+    target.draw(vertical);
 }

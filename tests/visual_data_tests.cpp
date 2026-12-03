@@ -27,13 +27,14 @@ int main() {
             int decks[BOARD_SIZE][BOARD_SIZE]{};
             for (const auto& visual : visuals) {
                 ++types[static_cast<int>(visual.type)];
-                if (visual.length > 1) {
-                    sawHorizontal |= visual.direction == Direction::Horizontal;
-                    sawVertical |= visual.direction == Direction::Vertical;
+                const ShipPlacement& placement = visual.placement;
+                if (placement.length > 1) {
+                    sawHorizontal |= placement.direction == Direction::Horizontal;
+                    sawVertical |= placement.direction == Direction::Vertical;
                 }
-                for (int i = 0; i < visual.length; ++i) {
-                    Coordinate cell = visual.start;
-                    if (visual.direction == Direction::Horizontal) cell.col += i;
+                for (int i = 0; i < placement.length; ++i) {
+                    Coordinate cell = placement.start;
+                    if (placement.direction == Direction::Horizontal) cell.col += i;
                     else cell.row += i;
                     require(cell.IsInside(), "Visual extends outside board");
                     require(++decks[cell.row][cell.col] == 1, "Visual decks overlap");
@@ -54,13 +55,13 @@ int main() {
             // Повторное построение и попадание не меняют внешний вид подлодки.
             const auto same = makeFleetVisuals(board);
             const Coordinate target = board.ships().front().cells().front();
-            board.recieveShot(target);
+            board.receiveShot(target);
             const auto afterShot = makeFleetVisuals(board);
             for (std::size_t i = 0; i < visuals.size(); ++i) {
                 require(same[i].type == visuals[i].type &&
                         afterShot[i].type == visuals[i].type &&
-                        afterShot[i].start.row == visuals[i].start.row &&
-                        afterShot[i].start.col == visuals[i].start.col,
+                        afterShot[i].placement.start.row == visuals[i].placement.start.row &&
+                        afterShot[i].placement.start.col == visuals[i].placement.start.col,
                         "Visual identity/order changed without placement change");
             }
         }
@@ -70,7 +71,7 @@ int main() {
         require(overlap.placeShip({2, 2}, 1, Direction::Horizontal), "Fixture near ship");
         require(overlap.placeShip({0, 0}, 4, Direction::Horizontal), "Fixture far ship");
         const auto ordered = makeFleetVisuals(overlap);
-        require(ordered.front().length == 4 && ordered.back().length == 1,
+        require(ordered.front().placement.length == 4 && ordered.back().placement.length == 1,
                 "Far ship must be drawn before near ship");
         std::cout << "PASS: 1000 fleets, 10000 visuals, 20000 decks; one submarine; both directions\n";
         return 0;

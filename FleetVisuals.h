@@ -16,9 +16,7 @@ enum class ShipVisualType {
 // Данные, которые нужны для изображения одного корабля.
 // Это не новый игровой корабль: здоровье и выстрелы остаются в Board/Ship.
 struct ShipVisual {
-    Coordinate start;
-    int length;
-    Direction direction;
+    ShipPlacement placement;
     ShipVisualType type;
 
     Coordinate lastCell() const;

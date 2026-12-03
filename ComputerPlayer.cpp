@@ -43,15 +43,19 @@ std::vector<Coordinate> ComputerPlayer::finishingTargets() const {
     }
 
     constexpr Coordinate steps[] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+    const bool multipleHits = hits_.size() > 1;
+    const bool sameRow = first.row == last.row;
+    const bool sameColumn = first.col == last.col;
     std::vector<Coordinate> targets;
     for (const Coordinate step : steps) {
-        if (hits_.size() > 1 &&
-            ((step.row != 0 && first.row == last.row) ||
-             (step.col != 0 && first.col == last.col))) {
+        const bool leavesHitRow = sameRow && step.row != 0;
+        const bool leavesHitColumn = sameColumn && step.col != 0;
+        if (multipleHits && (leavesHitRow || leavesHitColumn)) {
             continue;
         }
 
-        const Coordinate end = step.row < 0 || step.col < 0 ? first : last;
+        const bool towardFirstHit = step.row < 0 || step.col < 0;
+        const Coordinate end = towardFirstHit ? first : last;
         const Coordinate target = deckAt(end, step);
         if (isAvailable(target)) {
             targets.push_back(target);
@@ -60,16 +64,14 @@ std::vector<Coordinate> ComputerPlayer::finishingTargets() const {
     return targets;
 }
 
-std::vector<Coordinate> ComputerPlayer::searchTargets() const {
-    int heat[BOARD_SIZE][BOARD_SIZE]{};
-    bool useCheckerboard = false;
+ComputerPlayer::ShotScores ComputerPlayer::calculateShotScores() const {
+    ShotScores scores{};
     constexpr Coordinate steps[] = {{0, 1}, {1, 0}};
     for (int length = 1; length < static_cast<int>(remainingShips_.size()); ++length) {
         const int count = remainingShips_[length];
         if (count == 0) {
             continue;
         }
-        useCheckerboard = useCheckerboard || length > 1;
         for (const Coordinate step : steps) {
             for (int row = 0; row < BOARD_SIZE; ++row) {
                 for (int col = 0; col < BOARD_SIZE; ++col) {
@@ -78,7 +80,7 @@ std::vector<Coordinate> ComputerPlayer::searchTargets() const {
                     }
                     for (int deck = 0; deck < length; ++deck) {
                         const Coordinate cell = deckAt({row, col}, step, deck);
-                        heat[cell.row][cell.col] += count;
+                        scores[cell.row][cell.col] += count;
                     }
                 }
             }
@@ -87,14 +89,20 @@ std::vector<Coordinate> ComputerPlayer::searchTargets() const {
             }
         }
     }
+    return scores;
+}
 
+std::vector<Coordinate> ComputerPlayer::searchTargets() const {
+    const auto scores = calculateShotScores();
+    const bool useCheckerboard = std::any_of(remainingShips_.begin() + 2, remainingShips_.end(),
+        [](int count) { return count > 0; });
     std::vector<Coordinate> targets;
     // Если клетки шахматной сетки исчерпаны, проверяем оставшуюся половину поля.
     for (const bool checkerboard : {useCheckerboard, false}) {
         int best = -1;
         for (int row = 0; row < BOARD_SIZE; ++row) {
             for (int col = 0; col < BOARD_SIZE; ++col) {
-                const int score = heat[row][col];
+                const int score = scores[row][col];
                 if (!isAvailable({row, col}) || (checkerboard && (row + col) % 2 != 0) ||
                     score < best) {
                     continue;

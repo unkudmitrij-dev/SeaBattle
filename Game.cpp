@@ -24,7 +24,7 @@ ShotResult Game::shoot(Player& attacker, Coordinate target) {
 
     Player& defender = firstTurn_ ? second_ : first_;
     // Board отклоняет неверную или повторную цель до изменения состояния.
-    ShotResult result = defender.board().recieveShot(target);
+    ShotResult result = defender.board().receiveShot(target);
     attacker.onShotResult(target, result);
 
     if (defender.board().allShipsSunk()) {

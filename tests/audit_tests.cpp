@@ -168,61 +168,61 @@ void placement() {
 void composition() {
     std::vector<ShipPlacement> fleet;
     for (int n : {4, 3, 3, 2, 2, 2, 1, 1, 1, 1}) fleet.push_back({{0, 0}, n, H});
-    CHECK(FleetPlacement::hasStandartComposition(fleet));
+    CHECK(FleetPlacement::hasStandardComposition(fleet));
     auto missing = fleet; missing.pop_back();
-    CHECK(!FleetPlacement::hasStandartComposition(missing));
+    CHECK(!FleetPlacement::hasStandardComposition(missing));
     auto extra = fleet; extra.push_back({{0, 0}, 1, H});
-    CHECK(!FleetPlacement::hasStandartComposition(extra));
+    CHECK(!FleetPlacement::hasStandardComposition(extra));
     for (std::size_t i = 0; i < fleet.size(); ++i) {
         auto wrong = fleet; wrong[i].length = fleet[i].length % 4 + 1;
-        CHECK(!FleetPlacement::hasStandartComposition(wrong));
+        CHECK(!FleetPlacement::hasStandardComposition(wrong));
     }
-    for (int n : {-1, 0, 5}) { auto wrong = fleet; wrong[0].length = n; CHECK(!FleetPlacement::hasStandartComposition(wrong)); }
-    CHECK(!FleetPlacement::hasStandartComposition({}));
+    for (int n : {-1, 0, 5}) { auto wrong = fleet; wrong[0].length = n; CHECK(!FleetPlacement::hasStandardComposition(wrong)); }
+    CHECK(!FleetPlacement::hasStandardComposition({}));
 }
 void shots() {
     Board b = boardWith({{{1, 1}, 3, H}, {{5, 5}, 1, V}});
-    auto miss = b.recieveShot({0, 0});
+    auto miss = b.receiveShot({0, 0});
     CHECK(miss.outcome == ShotOutcome::Miss && miss.sunkCells.empty());
     CHECK(b.cellAt({0, 0}) == CellState::Miss);
     for (auto c : {Coordinate{1, 2}, Coordinate{1, 1}}) {
-        auto r = b.recieveShot(c);
+        auto r = b.receiveShot(c);
         CHECK(r.outcome == ShotOutcome::Hit && r.sunkCells.empty());
         CHECK(b.cellAt(c) == CellState::Hit);
     }
-    auto sunk = b.recieveShot({1, 3});
+    auto sunk = b.receiveShot({1, 3});
     CHECK(sunk.outcome == ShotOutcome::Sunk);
     CHECK(keys(sunk.sunkCells) == std::set<int>({11, 12, 13}));
     for (auto c : sunk.sunkCells) CHECK(b.cellAt(c) == CellState::Sunk);
-    auto second = b.recieveShot({5, 5}); // Also exercises the search beyond the first ship.
+    auto second = b.receiveShot({5, 5}); // Also exercises the search beyond the first ship.
     CHECK(second.outcome == ShotOutcome::Sunk && keys(second.sunkCells) == std::set<int>({55}));
 }
 void invalidShots() {
     Board b = boardWith({{{1, 1}, 2, H}});
-    b.recieveShot({0, 0}); b.recieveShot({1, 1});
+    b.receiveShot({0, 0}); b.receiveShot({1, 1});
     for (auto c : {Coordinate{0, 0}, Coordinate{1, 1}}) {
         const auto saved = snapshot(b);
-        throws<std::invalid_argument>([&] { b.recieveShot(c); });
+        throws<std::invalid_argument>([&] { b.receiveShot(c); });
         CHECK(snapshot(b) == saved);
     }
     for (auto c : {Coordinate{-1, 0}, Coordinate{10, 0}, Coordinate{0, -1}, Coordinate{0, 10}}) {
         const auto saved = snapshot(b);
-        throws<std::out_of_range>([&] { b.recieveShot(c); });
+        throws<std::out_of_range>([&] { b.receiveShot(c); });
         CHECK(snapshot(b) == saved);
     }
     CHECK(!b.allShipsSunk());
-    CHECK(b.recieveShot({1, 2}).outcome == ShotOutcome::Sunk);
+    CHECK(b.receiveShot({1, 2}).outcome == ShotOutcome::Sunk);
     for (auto c : {Coordinate{1, 1}, Coordinate{1, 2}}) {
         const auto saved = snapshot(b);
-        throws<std::invalid_argument>([&] { b.recieveShot(c); });
+        throws<std::invalid_argument>([&] { b.receiveShot(c); });
         CHECK(snapshot(b) == saved && b.allShipsSunk());
     }
 }
 void victory() {
     CHECK(!Board{}.allShipsSunk());
     Board b = boardWith({{{0, 0}, 1, H}, {{9, 9}, 1, H}});
-    CHECK(!b.allShipsSunk()); b.recieveShot({0, 0});
-    CHECK(!b.allShipsSunk()); b.recieveShot({9, 9}); CHECK(b.allShipsSunk());
+    CHECK(!b.allShipsSunk()); b.receiveShot({0, 0});
+    CHECK(!b.allShipsSunk()); b.receiveShot({9, 9}); CHECK(b.allShipsSunk());
 }
 void copyPlayer() {
     static_assert(std::is_abstract_v<Player>);
@@ -230,20 +230,20 @@ void copyPlayer() {
     static_assert(std::is_same_v<decltype(std::declval<const Player&>().board()), const Board&>);
     Board original = boardWith({{{0, 0}, 2, H}});
     Board copy = original;
-    copy.recieveShot({0, 0});
+    copy.receiveShot({0, 0});
     CHECK(original.cellAt({0, 0}) == CellState::Ship);
-    CHECK(original.recieveShot({0, 1}).outcome == ShotOutcome::Hit);
+    CHECK(original.receiveShot({0, 1}).outcome == ShotOutcome::Hit);
     CHECK(copy.cellAt({0, 1}) == CellState::Ship);
-    CHECK(copy.recieveShot({0, 1}).outcome == ShotOutcome::Sunk);
+    CHECK(copy.receiveShot({0, 1}).outcome == ShotOutcome::Sunk);
     CHECK(!original.allShipsSunk());
     Board pristine = boardWith({{{0, 0}, 2, H}});
     std::vector<int> order;
     Scripted a(pristine, {{4, 4}}, order, 1), b(pristine, {}, order, 2);
-    a.board().recieveShot({0, 0});
+    a.board().receiveShot({0, 0});
     CHECK(b.board().cellAt({0, 0}) == CellState::Ship && pristine.cellAt({0, 0}) == CellState::Ship);
-    CHECK(b.board().recieveShot({0, 1}).outcome == ShotOutcome::Hit);
+    CHECK(b.board().receiveShot({0, 1}).outcome == ShotOutcome::Hit);
     CHECK(a.board().cellAt({0, 1}) == CellState::Ship);
-    CHECK(a.board().recieveShot({0, 1}).outcome == ShotOutcome::Sunk);
+    CHECK(a.board().receiveShot({0, 1}).outcome == ShotOutcome::Sunk);
     CHECK(!b.board().allShipsSunk() && !pristine.allShipsSunk());
     const Player& constPlayer = a;
     CHECK(&constPlayer.board() == &a.board());
@@ -318,7 +318,7 @@ void validateFleet(const Board& board) {
                 Coordinate n{c.row + dr, c.col + dc};
                 if (n.IsInside() && grid[key(n)] == CellState::Ship) CHECK(component[k] == component[key(n)]);
             }
-            const auto result = copy.recieveShot(c);
+            const auto result = copy.receiveShot(c);
             if (++shotCount == static_cast<int>(cells.size())) {
                 CHECK(result.outcome == ShotOutcome::Sunk);
                 CHECK(keys(result.sunkCells) == cells);
@@ -466,7 +466,7 @@ public:
     }
     void onShotResult(Coordinate c, const ShotResult& result) override {
         CHECK(calls == callbacks + 1 && same(c, pending));
-        const auto expected = expectedEnemy.recieveShot(c);
+        const auto expected = expectedEnemy.receiveShot(c);
         CHECK(expected.outcome == result.outcome && keys(expected.sunkCells) == keys(result.sunkCells));
         ++callbacks;
         ComputerPlayer::onShotResult(c, result);
@@ -502,17 +502,17 @@ void placementAfterShots() {
     // or overlap/touch an existing damaged ship. All three subcases run.
     std::vector<std::string> failures;
     Board sunk = boardWith({{{0, 0}, 1, H}});
-    sunk.recieveShot({0, 0});
+    sunk.receiveShot({0, 0});
     if (sunk.placeShip({0, 0}, 1, H)) {
-        const auto repeat = sunk.recieveShot({0, 0});
+        const auto repeat = sunk.receiveShot({0, 0});
         failures.push_back("Sunk A1 overwritten; repeated shot accepted; outcome=" + std::to_string(static_cast<int>(repeat.outcome))
             + "; allShipsSunk=" + std::to_string(sunk.allShipsSunk()));
     }
     Board hit = boardWith({{{0, 0}, 3, H}});
-    hit.recieveShot({0, 0}); hit.recieveShot({0, 1});
+    hit.receiveShot({0, 0}); hit.receiveShot({0, 1});
     if (hit.placeShip({1, 0}, 1, H)) failures.push_back("A2 accepted adjacent to damaged A1-B1");
     Board miss;
-    miss.recieveShot({0, 0});
+    miss.receiveShot({0, 0});
     if (miss.placeShip({0, 0}, 1, H)) failures.push_back("Miss A1 overwritten by Ship");
     if (!failures.empty()) {
         std::string message;

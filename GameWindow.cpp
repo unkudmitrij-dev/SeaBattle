@@ -3,6 +3,12 @@
 
 #include <stdexcept>
 
+static sf::ContextSettings makeWindowSettings() {
+    sf::ContextSettings settings;
+    settings.antiAliasingLevel = 4;
+    return settings;
+}
+
 // -----------------------------------------------------------------
 // Игроки создаются до Game, окно и ресурсы — до отображений.
 // srand() уже вызван в main() до создания GameWindow.
@@ -15,7 +21,7 @@ GameWindow::GameWindow(const std::filesystem::path& assets)
       window_(sf::VideoMode({1280, 720}),
               "Sea Battle",
               sf::Style::Default, sf::State::Windowed,
-              []() { sf::ContextSettings s; s.antiAliasingLevel = 4; return s; }()),
+              makeWindowSettings()),
       shipResources_(assets),
       playerView_(shipResources_, {350.f, 200.f}, {60.f, 36.f}),
       enemyView_(shipResources_, {1050.f, 200.f}, {60.f, 36.f})
