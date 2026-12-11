@@ -6,14 +6,6 @@
 Game::Game(Player& first, Player& second)
     : first_(first), second_(second) {}
 
-const Player& Game::currentPlayer() const {
-    return firstTurn_ ? first_ : second_;
-}
-
-const Player* Game::winner() const {
-    return winner_;
-}
-
 ShotResult Game::shoot(Player& attacker, Coordinate target) {
     if (winner_ != nullptr) {
         throw std::invalid_argument("Партия завершена. Начните новую игру.");
@@ -63,21 +55,14 @@ void Game::start() {
 
         const char letter = static_cast<char>('A' + target.col);
         std::cout << "Выстрел: " << letter << target.row + 1 << '\n';
-        switch (result.outcome) {
-            case ShotOutcome::Miss:
-                std::cout << "Промах. Ход переходит сопернику.\n";
-                break;
-            case ShotOutcome::Hit:
-                std::cout << "Ранен. Стреляй ещё раз.\n";
-                break;
-            case ShotOutcome::Sunk:
-                std::cout << "Потоплен.\n";
-                if (winner_ != nullptr) {
-                    std::cout << "Победил игрок " << playerNumber << "!\n";
-                } else {
-                    std::cout << "Стреляй ещё раз.\n";
-                }
-                break;
+        if (result.outcome == ShotOutcome::Miss) {
+            std::cout << "Промах. Ход переходит сопернику.\n";
+        } else if (result.outcome == ShotOutcome::Hit) {
+            std::cout << "Ранен. Стреляй ещё раз.\n";
+        } else {
+            std::cout << "Потоплен.\n";
+            if (winner_) std::cout << "Победил игрок " << playerNumber << "!\n";
+            else std::cout << "Стреляй ещё раз.\n";
         }
     }
 }

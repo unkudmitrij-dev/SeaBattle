@@ -47,14 +47,14 @@ private:
 
     // --- Обработка событий ---
     void processEvents();
-    void handleKey(const sf::Event::KeyPressed& key); //keypressed - нажатие клавиши
+    void handleKey(const sf::Event::KeyPressed& key);
     void handleClick(const sf::Event::MouseButtonPressed& click);
     void selectTargetAt(sf::Vector2f position);
 
     // --- Вспомогательное ---
-    void draw();//нарисовать один кадр
+    void draw();
     void updateComputerTurn();
-    void showShot(const Player& attacker, Coordinate target, const ShotResult& result);
+    void fire(Player& attacker, Coordinate target);
     void showStatus(const std::string& message);
     void updateWindowView();
     void shootSelectedCell();

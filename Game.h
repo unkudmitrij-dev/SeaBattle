@@ -8,8 +8,8 @@ public:
 
     // Один шаг партии: одинаковые правила для окна и консоли.
     ShotResult shoot(Player& attacker, Coordinate target);
-    const Player& currentPlayer() const;
-    const Player* winner() const;
+    const Player& currentPlayer() const { return firstTurn_ ? first_ : second_; }
+    const Player* winner() const { return winner_; }
     void reset(const Board& firstBoard, const Board& secondBoard);
 
 private:

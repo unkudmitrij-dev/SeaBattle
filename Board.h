@@ -14,10 +14,9 @@ public:
     ShotResult receiveShot(Coordinate target);
     bool allShipsSunk() const;
     // Представление читает флот, но не меняет его в обход Board.
-    const std::vector<Ship>& ships() const;
+    const std::vector<Ship>& ships() const { return ships_; }
 private:
     CellState grid_[BOARD_SIZE][BOARD_SIZE]{};
     std::vector<Ship> ships_;
-    bool hasShots() const;
-    static Coordinate deckAt(Coordinate start, int offset, Direction direction);
+    bool shotsStarted_ = false;
 };

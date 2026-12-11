@@ -4,39 +4,28 @@ project(SeaBattle)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(SeaBattle main.cpp
-        GameTypes.h
-        GameTypes.cpp
-        Ship.cpp
-        Ship.h
-        Board.cpp
-        Board.h
-        FleetPlacement.cpp
-        FleetPlacement.h
-        Player.cpp
-        Player.h
-        HumanPlayer.cpp
-        HumanPlayer.h
-        Game.cpp
-        Game.h
-        ComputerPlayer.cpp
-        ComputerPlayer.h)
+# Оба режима и тесты используют одни и те же правила.
+add_library(GameCore GameTypes.cpp Ship.cpp Board.cpp FleetPlacement.cpp
+        Player.cpp HumanPlayer.cpp ComputerPlayer.cpp Game.cpp FleetVisuals.cpp)
+target_include_directories(GameCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(SeaBattle main.cpp)
+target_link_libraries(SeaBattle PRIVATE GameCore)
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(SeaBattleAuditTests
-            tests/audit_tests.cpp
-            GameTypes.cpp Ship.cpp Board.cpp FleetPlacement.cpp
-            Player.cpp HumanPlayer.cpp Game.cpp ComputerPlayer.cpp)
-    target_include_directories(SeaBattleAuditTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_executable(SeaBattleAuditTests tests/audit_tests.cpp)
+    target_link_libraries(SeaBattleAuditTests PRIVATE GameCore)
     foreach(scenario IN ITEMS
             coordinates bounds ship placement composition shots invalid_shots victory
             copy_player human_input human_eof random_fleet game_script game_sunk_turn
             game_second_wins game_choose_error bot_unique bot_sunk bot_knowledge integration
             placement_after_shots manual_placement generation_exhaustion)
         add_test(NAME audit.${scenario} COMMAND SeaBattleAuditTests ${scenario})
-        set_tests_properties(audit.${scenario} PROPERTIES TIMEOUT 30 SKIP_RETURN_CODE 77)
+        set_tests_properties(audit.${scenario} PROPERTIES TIMEOUT 30)
     endforeach()
+    set_tests_properties(audit.manual_placement PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
 
 include(FetchContent)
@@ -59,16 +48,15 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(SFML)
 
-# Графика использует настоящие Board и FleetPlacement.
-add_executable(SeaBattleVisual
-        visual_main.cpp GameWindow.cpp GameWindow.h
-        BoardView.cpp BoardView.h FleetVisuals.cpp FleetVisuals.h
-        ShipResources.cpp ShipResources.h
-        Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp
-        Game.cpp Player.cpp HumanPlayer.cpp ComputerPlayer.cpp)
+# В едином файле сборки FreeType на macOS конфликтуют имена из разных модулей.
+if(APPLE AND TARGET freetype)
+    set_target_properties(freetype PROPERTIES UNITY_BUILD OFF)
+endif()
 
-target_compile_features(SeaBattleVisual PRIVATE cxx_std_17)
-target_link_libraries(SeaBattleVisual PRIVATE SFML::Graphics)
+add_library(GameViews BoardView.cpp ShipResources.cpp)
+target_link_libraries(GameViews PUBLIC GameCore SFML::Graphics)
+add_executable(SeaBattleVisual visual_main.cpp GameWindow.cpp)
+target_link_libraries(SeaBattleVisual PRIVATE GameViews)
 
 if(APPLE)
     set_target_properties(SeaBattleVisual PROPERTIES
@@ -87,25 +75,18 @@ add_custom_command(TARGET SeaBattleVisual POST_BUILD
         VERBATIM)
 
 if(BUILD_TESTING)
-    add_executable(SeaBattleVisualDataTests
-            tests/visual_data_tests.cpp FleetVisuals.cpp
-            Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp)
-    target_include_directories(SeaBattleVisualDataTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_executable(SeaBattleVisualDataTests tests/visual_data_tests.cpp)
+    target_link_libraries(SeaBattleVisualDataTests PRIVATE GameCore)
     add_test(NAME visual.fleet_data COMMAND SeaBattleVisualDataTests)
     set_tests_properties(visual.fleet_data PROPERTIES TIMEOUT 30)
 
-    add_executable(SeaBattleGameStepTests
-            tests/game_step_tests.cpp Game.cpp Player.cpp HumanPlayer.cpp ComputerPlayer.cpp
-            Board.cpp Ship.cpp GameTypes.cpp FleetPlacement.cpp FleetVisuals.cpp)
-    target_include_directories(SeaBattleGameStepTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_executable(SeaBattleGameStepTests tests/game_step_tests.cpp)
+    target_link_libraries(SeaBattleGameStepTests PRIVATE GameCore)
     add_test(NAME game.steps COMMAND SeaBattleGameStepTests)
     set_tests_properties(game.steps PROPERTIES TIMEOUT 30)
 
-    add_executable(SeaBattleVisualGameTests
-            tests/visual_game_tests.cpp Game.cpp Player.cpp HumanPlayer.cpp ComputerPlayer.cpp
-            BoardView.cpp ShipResources.cpp FleetVisuals.cpp Board.cpp Ship.cpp GameTypes.cpp)
-    target_include_directories(SeaBattleVisualGameTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-    target_link_libraries(SeaBattleVisualGameTests PRIVATE SFML::Graphics)
+    add_executable(SeaBattleVisualGameTests tests/visual_game_tests.cpp)
+    target_link_libraries(SeaBattleVisualGameTests PRIVATE GameViews)
     add_test(NAME visual.game COMMAND SeaBattleVisualGameTests ${CMAKE_CURRENT_SOURCE_DIR}/assets)
     set_tests_properties(visual.game PROPERTIES TIMEOUT 30 LABELS graphics)
 endif()

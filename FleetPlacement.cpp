@@ -7,65 +7,40 @@
 #include <stdexcept>
 
 bool FleetPlacement::hasStandardComposition(const std::vector<ShipPlacement>& fleet) {
-    int oneDeckCount = 0;
-    int twoDeckCount = 0;
-    int threeDeckCount = 0;
-    int fourDeckCount = 0;
+    if (fleet.size() != standardLengths.size()) return false;
 
-    for (const ShipPlacement& placement : fleet) {
-        switch (placement.length) {
-            case 1:
-                ++oneDeckCount;
-                break;
-            case 2:
-                ++twoDeckCount;
-                break;
-            case 3:
-                ++threeDeckCount;
-                break;
-            case 4:
-                ++fourDeckCount;
-                break;
-            default:
-                return false;
-        }
+    // Порядок кораблей не важен. Для каждой длины сверяем количество.
+    int counts[5]{};
+    for (const auto& ship : fleet) {
+        if (ship.length < 1 || ship.length > 4) return false;
+        ++counts[ship.length];
     }
-    return oneDeckCount == 4
-        && twoDeckCount == 3
-        && threeDeckCount == 2
-        && fourDeckCount == 1;
+    for (int length : standardLengths) {
+        --counts[length];
+        if (counts[length] < 0) return false;
+    }
+    return true;
 }
 
 Board FleetPlacement::generateRandomBoard() {
-    for (int restart = 0; restart < 20; ++restart) {
+    return generateWithLimits(20, 1000);
+}
+
+Board FleetPlacement::generateWithLimits(int maxBoards, int attemptsPerBoard) {
+    // Если очередной корабль уже не помещается, начинаем с пустого поля.
+    for (int restart = 0; restart < maxBoards; ++restart) {
         Board board;
-        std::size_t shipIndex = 0;
-
-        for (int attempt = 0;
-             attempt < 1000 && shipIndex < standardLengths.size();
-             ++attempt) {
-
-            const Coordinate start{
-                std::rand() % BOARD_SIZE,
-                std::rand() % BOARD_SIZE
-            };
-
-            Direction direction = Direction::Horizontal;
-
-            if (std::rand() % 2 == 1) {
-                direction = Direction::Vertical;
+        std::size_t next = 0;
+        for (int attempt = 0; attempt < attemptsPerBoard; ++attempt) {
+            Coordinate start{std::rand() % BOARD_SIZE, std::rand() % BOARD_SIZE};
+            Direction direction = std::rand() % 2 == 1
+                ? Direction::Vertical : Direction::Horizontal;
+            if (board.placeShip(start, standardLengths[next], direction)) {
+                ++next;
+                if (next == standardLengths.size()) return board;
             }
-
-            if (board.placeShip(start, standardLengths[shipIndex], direction)) {
-                ++shipIndex;
-            }
-             }
-
-        if (shipIndex == standardLengths.size()) {
-            return board;
         }
     }
-
     throw std::runtime_error("Не удалось расставить флот.");
 }
 
