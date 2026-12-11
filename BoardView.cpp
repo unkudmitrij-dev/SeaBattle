@@ -14,10 +14,6 @@ static constexpr sf::Color hitColor(255, 47, 0);
 static constexpr float hitThickness = 3.f;
 static constexpr sf::Color sunkShipColor(112, 160, 190, 145);
 
-static bool sameCell(Coordinate a, Coordinate b) {
-    return a.row == b.row && a.col == b.col;
-}
-
 BoardView::BoardView(ShipResources& resources,
                      sf::Vector2f origin, sf::Vector2f cellSize)
     : resources_(resources), origin_(origin), cellSize_(cellSize) {
@@ -88,15 +84,11 @@ void BoardView::drawPlacementPreview(sf::RenderTarget& target,
     highlight.setOutlineColor(allowed ? sf::Color(120, 255, 155)
                                       : sf::Color(255, 130, 120));
 
-    Coordinate deck = placement.start;
-    for (int i = 0; i < placement.length && deck.IsInside(); ++i) {
+    for (int i = 0; i < placement.length; ++i) {
+        Coordinate deck = placement.deckAt(i);
+        if (!deck.IsInside()) break;
         highlight.setPosition(cellTop(deck));
         target.draw(highlight);
-        if (placement.direction == Direction::Horizontal) {
-            ++deck.col;
-        } else {
-            ++deck.row;
-        }
     }
 }
 
@@ -110,8 +102,7 @@ void BoardView::drawCells(sf::RenderTarget& target, const Board& board, Coordina
             const Coordinate cell{row, col};
             const sf::Vector2f top = cellTop(cell);
             const CellState state = board.cellAt(cell);
-            const bool hoveredWater = sameCell(cell, hovered) &&
-                (state == CellState::Empty || state == CellState::Ship);
+            const bool hoveredWater = cell == hovered && !wasShot(state);
             cell_.setPosition(top);
             cell_.setFillColor(hoveredWater ? hoverColor : waterColor);
             target.draw(cell_);
@@ -175,15 +166,12 @@ void BoardView::drawHitCross(sf::RenderTarget& target, Coordinate cell, float th
     const float horizontalLength = cellSize_.x * (1.f - horizontalThickness / cellSize_.y);
     const float verticalLength = cellSize_.y * (1.f - verticalThickness / cellSize_.x);
 
-    sf::RectangleShape horizontal({horizontalLength, horizontalThickness});
-    horizontal.setOrigin(horizontal.getSize() / 2.f);
-    horizontal.setPosition(center);
-    horizontal.setFillColor(hitColor);
-    target.draw(horizontal);
-
-    sf::RectangleShape vertical({verticalThickness, verticalLength});
-    vertical.setOrigin(vertical.getSize() / 2.f);
-    vertical.setPosition(center);
-    vertical.setFillColor(hitColor);
-    target.draw(vertical);
+    for (sf::Vector2f size : {sf::Vector2f{horizontalLength, horizontalThickness},
+                              sf::Vector2f{verticalThickness, verticalLength}}) {
+        sf::RectangleShape bar(size);
+        bar.setOrigin(size / 2.f);
+        bar.setPosition(center);
+        bar.setFillColor(hitColor);
+        target.draw(bar);
+    }
 }

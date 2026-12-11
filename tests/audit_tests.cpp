@@ -497,6 +497,36 @@ void integration() {
     std::cout << "100 games, seeds 10000..10099; shots " << minShots << ".." << maxShots
               << "; wins " << firstWins << "/" << secondWins << '\n';
 }
+void manualPlacement() {
+    Board board;
+    CHECK(!board.removeLastShip());
+    CHECK(!board.placeShip({9, 0}, 4, V));
+    CHECK(board.placeShip({0, 0}, 4, H));
+    CHECK(!board.placeShip({1, 4}, 3, V)); // касание углом
+    CHECK(board.removeLastShip());
+    CHECK(snapshot(board) == snapshot(Board{}));
+
+    const Coordinate starts[] = {{0,0}, {2,0}, {0,5}, {4,4}, {4,7},
+                                 {5,0}, {5,2}, {7,2}, {7,5}, {7,9}};
+    for (int i = 0; i < 10; ++i) {
+        const Direction direction = (i == 2 || i == 5) ? V : H;
+        CHECK(board.placeShip(starts[i], FleetPlacement::standardLengths[i], direction));
+    }
+    const auto full = snapshot(board);
+    CHECK(snapshot(FleetPlacement::loadFromFile("fleet.txt")) == full);
+    CHECK(board.removeLastShip());
+    CHECK(board.cellAt({7,9}) == CellState::Empty);
+    CHECK(board.placeShip({7,9}, 1, H));
+    CHECK(snapshot(board) == full);
+    board.receiveShot({9,9});
+    CHECK(!board.removeLastShip());
+}
+
+void generationExhaustion() {
+    // За девять попыток нельзя поставить десять кораблей даже без промахов.
+    throws<std::runtime_error>([] { FleetPlacement::generateWithLimits(2, 9); });
+}
+
 void placementAfterShots() {
     // Regression for the public Board API: placement must not erase shot history
     // or overlap/touch an existing damaged ship. All three subcases run.
@@ -530,16 +560,11 @@ int main(int argc, char** argv) {
         {"random_fleet", randomFleet}, {"game_script", gameScript}, {"game_sunk_turn", gameSunkTurn},
         {"game_second_wins", gameSecondWins}, {"game_choose_error", gameChooseError},
         {"bot_unique", botUnique}, {"bot_sunk", botSunk}, {"bot_knowledge", botKnowledge},
+        {"manual_placement", manualPlacement}, {"generation_exhaustion", generationExhaustion},
         {"integration", integration}, {"placement_after_shots", placementAfterShots}
     };
     if (argc != 2) { std::cerr << "Usage: SeaBattleAuditTests <scenario>\n"; return 2; }
     const std::string name = argv[1];
-    if (name == "manual_placement" || name == "generation_exhaustion") {
-        std::cout << "SKIP " << name << ": " << (name == "manual_placement"
-            ? "No manual placement function in current sources."
-            : "Natural exhaustion not forced; loop limits/restart reviewed statically.") << '\n';
-        return 77;
-    }
     auto it = cases.find(name);
     if (it == cases.end()) { std::cerr << "Unknown scenario: " << name << '\n'; return 2; }
     try { it->second(); std::cout << "PASS " << name << '\n'; return 0; }

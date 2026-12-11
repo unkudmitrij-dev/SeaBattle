@@ -3,16 +3,8 @@
 
 #include <stdexcept>
 
-static sf::ContextSettings makeWindowSettings() {
-    sf::ContextSettings settings;
-    settings.antiAliasingLevel = 4;
-    return settings;
-}
-
-// -----------------------------------------------------------------
 // Игроки создаются до Game, окно и ресурсы — до отображений.
 // srand() уже вызван в main() до создания GameWindow.
-// -----------------------------------------------------------------
 GameWindow::GameWindow(const std::filesystem::path& assets)
     : human_(Board{}),
       computer_(Board{}),
@@ -21,7 +13,7 @@ GameWindow::GameWindow(const std::filesystem::path& assets)
       window_(sf::VideoMode({1280, 720}),
               "Sea Battle",
               sf::Style::Default, sf::State::Windowed,
-              makeWindowSettings()),
+              sf::ContextSettings{.antiAliasingLevel = 4}),
       shipResources_(assets),
       playerView_(shipResources_, {350.f, 200.f}, {60.f, 36.f}),
       enemyView_(shipResources_, {1050.f, 200.f}, {60.f, 36.f})
@@ -34,59 +26,37 @@ GameWindow::GameWindow(const std::filesystem::path& assets)
     updatePlacementView();
 }
 
-// -----------------------------------------------------------------
 // Основной цикл.
-// -----------------------------------------------------------------
 void GameWindow::run() {
     while (window_.isOpen()) {
         processEvents();
 
-        if (!window_.isOpen()) {
-            break;
-        }
-        if (mode_ == Mode::Battle) {
-            updateComputerTurn();
-        }
+        if (!window_.isOpen()) return;
+        if (mode_ == Mode::Battle) updateComputerTurn();
         draw();
     }
 }
 
-// -----------------------------------------------------------------
 // Обработка всех событий, накопившихся перед кадром.
-// -----------------------------------------------------------------
 void GameWindow::processEvents() {
     while (std::optional<sf::Event> event = window_.pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
             window_.close();
-            break;
-        }
-
-        if (event->is<sf::Event::Resized>()) {
+            return;
+        } else if (event->is<sf::Event::Resized>()) {
             updateWindowView();
-        }
-
-        if (const auto* move = event->getIf<sf::Event::MouseMoved>()) {
+        } else if (const auto* move = event->getIf<sf::Event::MouseMoved>()) {
             mousePixel_ = move->position;
         } else if (event->is<sf::Event::MouseLeft>()) {
             mousePixel_.reset();
-        }
-
-        const sf::Event::KeyPressed* key = event->getIf<sf::Event::KeyPressed>();
-        if (key != nullptr) {
+        } else if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
             handleKey(*key);
-        }
-
-        const sf::Event::MouseButtonPressed* click =
-            event->getIf<sf::Event::MouseButtonPressed>();
-        if (click != nullptr) {
+        } else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>()) {
             handleClick(*click);
         }
     }
 }
 
-// -----------------------------------------------------------------
-// Обработка клавиши.
-// -----------------------------------------------------------------
 void GameWindow::handleKey(const sf::Event::KeyPressed& key) {
     using Key = sf::Keyboard::Scancode;
     if (mode_ == Mode::Placement) {
@@ -148,9 +118,7 @@ void GameWindow::placeShipAt(sf::Vector2f position) {
     }
 }
 
-// -----------------------------------------------------------------
 // Обработка клика мыши.
-// -----------------------------------------------------------------
 void GameWindow::handleClick(const sf::Event::MouseButtonPressed& click) {
     mousePixel_ = click.position;
     if (click.button != sf::Mouse::Button::Left) {
@@ -168,25 +136,16 @@ void GameWindow::handleClick(const sf::Event::MouseButtonPressed& click) {
 void GameWindow::selectTargetAt(sf::Vector2f position) {
     const Coordinate clickedCell = enemyView_.cellAtPosition(position);
 
-    if (clickedCell.IsInside()) {
-        // Повторный клик по выбранной клетке снимает выбор.
-        bool sameRow = clickedCell.row == selectedCell_.row;
-        bool sameCol = clickedCell.col == selectedCell_.col;
-        if (sameRow && sameCol) {
-            selectedCell_ = {-1, -1};
-        } else {
-            selectedCell_ = clickedCell;
-        }
-    } else {
-        // Клик по своему полю или фону снимает выбор.
+    // Повторный клик и клик вне поля снимают выбор.
+    if (!clickedCell.IsInside()) {
         selectedCell_ = {-1, -1};
         showStatus("Select a cell on the RIGHT");
+    } else {
+        selectedCell_ = clickedCell == selectedCell_ ? Coordinate{-1, -1} : clickedCell;
     }
 }
 
-// -----------------------------------------------------------------
 // Начало расстановки и переход к бою.
-// -----------------------------------------------------------------
 void GameWindow::beginPlacement() {
     mode_ = Mode::Placement;
     placementDirection_ = Direction::Horizontal;
@@ -232,9 +191,7 @@ void GameWindow::updatePlacementView() {
     showStatus(title);
 }
 
-// -----------------------------------------------------------------
 // Наведение и рисование одного кадра.
-// -----------------------------------------------------------------
 void GameWindow::draw() {
     window_.clear(sf::Color(70, 125, 155));
 
@@ -269,9 +226,7 @@ void GameWindow::shootSelectedCell() {
     }
 
     try {
-        ShotResult result = game_.shoot(human_, selectedCell_);
-        computerShotClock_.restart();
-        showShot(human_, selectedCell_, result);
+        fire(human_, selectedCell_);
     } catch (const std::invalid_argument& error) {
         showStatus(error.what());
     } catch (const std::out_of_range& error) {
@@ -287,29 +242,19 @@ void GameWindow::updateComputerTurn() {
     if (computerShotClock_.getElapsedTime() < sf::seconds(0.45f)) {
         return;
     }
-    Coordinate target = computer_.chooseShot();
-    ShotResult result = game_.shoot(computer_, target);
-    computerShotClock_.restart();
-    showShot(computer_, target, result);
+    fire(computer_, computer_.chooseShot());
 }
 
-void GameWindow::showShot(const Player& attacker,
-                          Coordinate target,
-                          const ShotResult& result) {
+// Одинаковая последовательность для обоих игроков.
+void GameWindow::fire(Player& attacker, Coordinate target) {
+    const ShotResult result = game_.shoot(attacker, target);
+    computerShotClock_.restart();
     std::string message = &attacker == &human_ ? "You: " : "Computer: ";
     message += static_cast<char>('A' + target.col);
     message += std::to_string(target.row + 1);
-    switch (result.outcome) {
-        case ShotOutcome::Miss:
-            message += " - Miss";
-            break;
-        case ShotOutcome::Hit:
-            message += " - Hit";
-            break;
-        case ShotOutcome::Sunk:
-            message += " - Sunk";
-            break;
-    }
+    if (result.outcome == ShotOutcome::Miss) message += " - Miss";
+    if (result.outcome == ShotOutcome::Hit) message += " - Hit";
+    if (result.outcome == ShotOutcome::Sunk) message += " - Sunk";
     showStatus(message);
 }
 
@@ -331,9 +276,7 @@ void GameWindow::showStatus(const std::string& message) {
     window_.setTitle(sf::String::fromUtf8(title.begin(), title.end()));
 }
 
-// -----------------------------------------------------------------
 // Пропорции вида при изменении размера окна.
-// -----------------------------------------------------------------
 void GameWindow::updateWindowView() {
     sf::Vector2u size = window_.getSize();
     if (size.x == 0 || size.y == 0) {

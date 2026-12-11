@@ -5,12 +5,6 @@
 #include <cstdlib>
 #include <stdexcept>
 
-namespace {
-Coordinate deckAt(Coordinate start, Coordinate step, int offset = 1) {
-    return {start.row + offset * step.row, start.col + offset * step.col};
-}
-}
-
 ComputerPlayer::ComputerPlayer(const Board& board)
     : Player(board) {
     resetKnowledge();
@@ -42,50 +36,44 @@ std::vector<Coordinate> ComputerPlayer::finishingTargets() const {
         last = {std::max(last.row, hit.row), std::max(last.col, hit.col)};
     }
 
-    constexpr Coordinate steps[] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
-    const bool multipleHits = hits_.size() > 1;
-    const bool sameRow = first.row == last.row;
-    const bool sameColumn = first.col == last.col;
+    // После первого попадания проверяем все стороны, затем только концы линии.
     std::vector<Coordinate> targets;
-    for (const Coordinate step : steps) {
-        const bool leavesHitRow = sameRow && step.row != 0;
-        const bool leavesHitColumn = sameColumn && step.col != 0;
-        if (multipleHits && (leavesHitRow || leavesHitColumn)) {
-            continue;
-        }
-
-        const bool towardFirstHit = step.row < 0 || step.col < 0;
-        const Coordinate end = towardFirstHit ? first : last;
-        const Coordinate target = deckAt(end, step);
-        if (isAvailable(target)) {
-            targets.push_back(target);
-        }
+    if (hits_.size() == 1 || first.row != last.row) {
+        targets.push_back({first.row - 1, first.col});
+        targets.push_back({last.row + 1, last.col});
     }
-    return targets;
+    if (hits_.size() == 1 || first.col != last.col) {
+        targets.push_back({first.row, first.col - 1});
+        targets.push_back({last.row, last.col + 1});
+    }
+    std::vector<Coordinate> available;
+    for (Coordinate cell : targets) {
+        if (isAvailable(cell)) available.push_back(cell);
+    }
+    return available;
+}
+
+// Если хотя бы одна палуба занята, вся расстановка невозможна.
+void ComputerPlayer::scorePlacement(ShotScores& scores, ShipPlacement ship) const {
+    for (int i = 0; i < ship.length; ++i) {
+        if (!isAvailable(ship.deckAt(i))) return;
+    }
+    for (int i = 0; i < ship.length; ++i) {
+        Coordinate cell = ship.deckAt(i);
+        scores[cell.row][cell.col] += remainingShips_[ship.length];
+    }
 }
 
 ComputerPlayer::ShotScores ComputerPlayer::calculateShotScores() const {
     ShotScores scores{};
-    constexpr Coordinate steps[] = {{0, 1}, {1, 0}};
-    for (int length = 1; length < static_cast<int>(remainingShips_.size()); ++length) {
-        const int count = remainingShips_[length];
-        if (count == 0) {
-            continue;
-        }
-        for (const Coordinate step : steps) {
-            for (int row = 0; row < BOARD_SIZE; ++row) {
-                for (int col = 0; col < BOARD_SIZE; ++col) {
-                    if (!canFitShip({row, col}, length, step)) {
-                        continue;
-                    }
-                    for (int deck = 0; deck < length; ++deck) {
-                        const Coordinate cell = deckAt({row, col}, step, deck);
-                        scores[cell.row][cell.col] += count;
-                    }
+    for (int length = 1; length <= 4; ++length) {
+        if (remainingShips_[length] == 0) continue;
+        for (int row = 0; row < BOARD_SIZE; ++row) {
+            for (int col = 0; col < BOARD_SIZE; ++col) {
+                scorePlacement(scores, {{row, col}, length, Direction::Horizontal});
+                if (length > 1) {
+                    scorePlacement(scores, {{row, col}, length, Direction::Vertical});
                 }
-            }
-            if (length == 1) {
-                break;
             }
         }
     }
@@ -94,31 +82,26 @@ ComputerPlayer::ShotScores ComputerPlayer::calculateShotScores() const {
 
 std::vector<Coordinate> ComputerPlayer::searchTargets() const {
     const auto scores = calculateShotScores();
-    const bool useCheckerboard = std::any_of(remainingShips_.begin() + 2, remainingShips_.end(),
-        [](int count) { return count > 0; });
+    bool checkerboard = remainingShips_[2] || remainingShips_[3] || remainingShips_[4];
     std::vector<Coordinate> targets;
-    // Если клетки шахматной сетки исчерпаны, проверяем оставшуюся половину поля.
-    for (const bool checkerboard : {useCheckerboard, false}) {
+    // Если клетки шахматной сетки закончились, повторяем поиск по всему полю.
+    while (true) {
         int best = -1;
         for (int row = 0; row < BOARD_SIZE; ++row) {
             for (int col = 0; col < BOARD_SIZE; ++col) {
+                if (checkerboard && (row + col) % 2 != 0) continue;
+                if (forbidden_[row][col]) continue;
                 const int score = scores[row][col];
-                if (!isAvailable({row, col}) || (checkerboard && (row + col) % 2 != 0) ||
-                    score < best) {
-                    continue;
-                }
                 if (score > best) {
                     best = score;
                     targets.clear();
                 }
-                targets.push_back({row, col});
+                if (score == best) targets.push_back({row, col});
             }
         }
-        if (!targets.empty()) {
-            break;
-        }
+        if (!targets.empty() || !checkerboard) return targets;
+        checkerboard = false;
     }
-    return targets;
 }
 
 void ComputerPlayer::onShotResult(Coordinate target, const ShotResult& result) {
@@ -154,11 +137,7 @@ void ComputerPlayer::reset(const Board& board) {
 }
 
 void ComputerPlayer::resetKnowledge() {
-    for (auto& row : forbidden_) {
-        for (bool& cell : row) {
-            cell = false;
-        }
-    }
+    forbidden_ = {};
     remainingShips_.fill(0);
     for (const int length : FleetPlacement::standardLengths) {
         ++remainingShips_[length];
@@ -168,13 +147,4 @@ void ComputerPlayer::resetKnowledge() {
 
 bool ComputerPlayer::isAvailable(Coordinate cell) const {
     return cell.IsInside() && !forbidden_[cell.row][cell.col];
-}
-
-bool ComputerPlayer::canFitShip(Coordinate start, int length, Coordinate step) const {
-    for (int deck = 0; deck < length; ++deck) {
-        if (!isAvailable(deckAt(start, step, deck))) {
-            return false;
-        }
-    }
-    return true;
 }

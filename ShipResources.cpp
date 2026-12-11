@@ -14,20 +14,14 @@ ShipResources::ShipResources(const std::filesystem::path& assetsDirectory) {
 }
 
 const sf::Texture& ShipResources::texture(ShipVisualType type, Direction direction) const {
-    int orientation = 0;
-    if (direction == Direction::Vertical) {
-        orientation = 1;
-    }
+    const int orientation = direction == Direction::Vertical ? 1 : 0;
     return textures_[static_cast<int>(type)][orientation];
 }
 
 void ShipResources::loadTextures(const std::filesystem::path& assetsDirectory) {
     for (int type = 0; type < TypeCount; ++type) {
         for (int orientation = 0; orientation < 2; ++orientation) {
-            std::string suffix = "_SE.png";
-            if (orientation == 1) {
-                suffix = "_SW.png";
-            }
+            const char* suffix = orientation == 0 ? "_SE.png" : "_SW.png";
             const std::filesystem::path path = assetsDirectory / "ships" /
                 (std::string(textureNames[type]) + suffix);
             if (!textures_[type][orientation].loadFromFile(path)) {

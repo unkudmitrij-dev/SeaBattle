@@ -1,18 +1,10 @@
 #include "FleetVisuals.h"
 #include <stdexcept>
-#include <utility>
 
 Coordinate ShipVisual::lastCell() const {
-    Coordinate last = placement.start;
-    if (placement.direction == Direction::Horizontal) {
-        last.col += placement.length - 1;
-    } else {
-        last.row += placement.length - 1;
-    }
-    return last;
+    return placement.deckAt(placement.length - 1);
 }
 
-// static у свободной функции: она используется только в этом .cpp.
 static ShipVisualType chooseAppearance(int length, bool& submarineAssigned) {
     switch (length) {
         case 1:
@@ -61,45 +53,29 @@ static int depth(const ShipVisual& ship) {
 }
 
 static std::vector<ShipVisual> arrangeDrawingOrder(const std::vector<ShipVisual>& ships) {
-    int count = static_cast<int>(ships.size());
-    std::vector<int> shipsBefore(count, 0);
-    std::vector<bool> alreadyAdded(count, false);
-
-    // Для каждого корабля считаем, сколько кораблей надо нарисовать раньше.
-    for (int first = 0; first < count; ++first) {
-        for (int second = 0; second < count; ++second) {
-            if (first != second && isBehind(ships[first], ships[second])) {
-                ++shipsBefore[second];
-            }
-        }
-    }
-
+    // Для десяти кораблей можно на каждом шаге заново проверить перекрытия.
+    auto remaining = ships;
     std::vector<ShipVisual> orderedShips;
-    for (int step = 0; step < count; ++step) {
-        int nextShip = -1;
-        std::pair<bool, int> bestRank{};
-        for (int index = 0; index < count; ++index) {
-            if (alreadyAdded[index]) {
-                continue;
+    while (!remaining.empty()) {
+        int next = 0;
+        bool bestBlocked = true;
+        for (int i = 0; i < static_cast<int>(remaining.size()); ++i) {
+            bool blocked = false;
+            for (const auto& other : remaining) {
+                if (isBehind(other, remaining[i])) {
+                    blocked = true;
+                    break;
+                }
             }
-            const bool hasPredecessors = shipsBefore[index] != 0;
-            // Сравниваем сначала наличие предшественников (false раньше true), затем глубину.
-            const auto rank = std::pair{hasPredecessors, depth(ships[index])};
-            // При равном ранге сохраняем первый корабль в исходном порядке.
-            if (nextShip == -1 || rank < bestRank) {
-                nextShip = index;
-                bestRank = rank;
-            }
-        }
-
-        orderedShips.push_back(ships[nextShip]);
-        alreadyAdded[nextShip] = true;
-
-        for (int index = 0; index < count; ++index) {
-            if (!alreadyAdded[index] && isBehind(ships[nextShip], ships[index])) {
-                --shipsBefore[index];
+            // Сначала берём свободный корабль, при равенстве — дальний.
+            if ((!blocked && bestBlocked) ||
+                (blocked == bestBlocked && depth(remaining[i]) < depth(remaining[next]))) {
+                next = i;
+                bestBlocked = blocked;
             }
         }
+        orderedShips.push_back(remaining[next]);
+        remaining.erase(remaining.begin() + next);
     }
     return orderedShips;
 }

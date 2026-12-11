@@ -1,65 +1,33 @@
 #include "Board.h"
 #include <stdexcept>
 
-const std::vector<Ship>& Board::ships() const {
-    return ships_;
-}
-
 bool Board::fitsOnBoard(Coordinate start, int length, Direction direction) const {
     if (!start.IsInside() || length < 1 || length > 4) {
         return false;
     }
-    Coordinate end(start);
-
-    if (direction == Direction::Horizontal) {
-        end.col += length - 1;
-    }
-    else {
-        end.row += length - 1;
-    }
-    return end.IsInside();
+    return ShipPlacement{start, length, direction}.deckAt(length - 1).IsInside();
 }
+
 CellState Board::cellAt(Coordinate cell) const {
     if (!cell.IsInside()) {
         throw std::out_of_range("Клетка находится за пределами поля.");
     }
     return grid_[cell.row][cell.col];
 }
-Coordinate Board::deckAt(Coordinate start, int offset, Direction direction) {
-    if (direction == Direction::Horizontal) {
-        start.col += offset;
-    }
-    else {
-        start.row += offset;
-    }
-    return start;
-}
-bool Board::hasShots() const {
-    for (const auto& row : grid_) {
-        for (const CellState state : row) {
-            if (state == CellState::Miss ||
-                state == CellState::Hit ||
-                state == CellState::Sunk) {
-                return true;
-                }
-        }
-    }
-    return false;
-}
 
 bool Board::canPlaceShip(Coordinate start, int length, Direction direction) const {
-    if (!fitsOnBoard(start, length, direction) || hasShots()) {
+    if (!fitsOnBoard(start, length, direction) || shotsStarted_) {
         return false;
     }
+    const ShipPlacement ship{start, length, direction};
     for (int i = 0; i < length; ++i) {
-        const Coordinate deck = deckAt(start, i, direction);
-        for (int dr = -1; dr <= 1; ++dr) {
-                for (int dc = -1; dc <= 1; ++dc) {
-                    const Coordinate cell{deck.row+dr, deck.col+dc};
-                    if (cell.IsInside() && cellAt(cell) == CellState::Ship) {
-                        return false;
-                    }
-                }
+        const Coordinate deck = ship.deckAt(i);
+        // Проверяем саму палубу и восемь соседей, включая диагонали.
+        for (int row = deck.row - 1; row <= deck.row + 1; ++row) {
+            for (int col = deck.col - 1; col <= deck.col + 1; ++col) {
+                Coordinate cell{row, col};
+                if (cell.IsInside() && cellAt(cell) == CellState::Ship) return false;
+            }
         }
     }
     return true;
@@ -70,8 +38,9 @@ bool Board::placeShip(Coordinate start, int length, Direction direction) {
         return false;
     }
     std::vector<Coordinate> cells;
+    const ShipPlacement ship{start, length, direction};
     for (int i = 0; i < length; ++i) {
-        cells.push_back(deckAt(start, i, direction));
+        cells.push_back(ship.deckAt(i));
     }
     ships_.emplace_back(cells);
     for (const Coordinate cell : cells) {
@@ -81,7 +50,7 @@ bool Board::placeShip(Coordinate start, int length, Direction direction) {
 }
 
 bool Board::removeLastShip() {
-    if (ships_.empty() || hasShots()) {
+    if (ships_.empty() || shotsStarted_) {
         return false;
     }
     for (const Coordinate cell : ships_.back().cells()) {
@@ -93,11 +62,10 @@ bool Board::removeLastShip() {
 
 ShotResult Board::receiveShot(Coordinate target) {
     const CellState state = cellAt(target);
-    if (state == CellState::Miss ||
-        state == CellState::Hit ||
-        state == CellState::Sunk) {
+    if (wasShot(state)) {
         throw std::invalid_argument("В эту клетку уже стреляли.");
     }
+    shotsStarted_ = true;
     if (state == CellState::Empty) {
         grid_[target.row][target.col] = CellState::Miss;
         return {ShotOutcome::Miss, {}};

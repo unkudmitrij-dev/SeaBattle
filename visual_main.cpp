@@ -6,25 +6,15 @@
 #include <iostream>
 #include <stdexcept>
 
-
-static std::filesystem::path findAssets() {
-    std::filesystem::path assetsDirectory = "assets";
-
-    if (!std::filesystem::is_regular_file(
-            assetsDirectory / "ships" / "battleship_4_SE.png")) {
-        throw std::runtime_error("Cannot find ship image in assets/ships");
-            }
-
-    return assetsDirectory;
-}
-
 int main() {
     try {
         // Инициализация генератора — один раз, до создания полей.
         std::srand(std::time(nullptr));
 
-        std::filesystem::path assets = findAssets();
-        GameWindow game(assets);
+        if (!std::filesystem::is_regular_file("assets/ships/battleship_4_SE.png")) {
+            throw std::runtime_error("Cannot find ship image in assets/ships");
+        }
+        GameWindow game("assets");
         game.run();
         return 0;
     } catch (const std::exception& error) {
